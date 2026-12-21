@@ -3,14 +3,93 @@
 <head>
 <meta charset="utf-8">
 <!-- Security policy: the page may not load anything from the internet or send data anywhere.
+     It may only use OneStep's own icons, app manifest and offline helper (service worker).
      Inline code is allowed so the single file keeps working after you edit it. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; font-src 'none'; object-src 'none'; media-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: 'self'; connect-src 'none'; font-src 'none'; object-src 'none'; media-src 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="OneStep gives you one small, achievable challenge each day. Build positive habits, learn something useful and track your progress. Free, private, no account needed.">
+<meta name="description" content="OneStep is a free daily personal growth app. Get one small self-improvement challenge each day, set personal goals, build habits and track your progress.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f6f7f2" id="meta-theme-color">
-<title>OneStep — One small step. A better you.</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231f5a47'/%3E%3Cpath d='M18 42h10V32h10V22h8' fill='none' stroke='%23c9e86f' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<title>OneStep – Daily Personal Growth App</title>
+<link rel="canonical" href="https://officil-onestep.github.io/OneStep/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="application-name" content="OneStep">
+<!-- Link previews in messaging apps and social media -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OneStep">
+<meta property="og:title" content="OneStep – Daily Personal Growth App">
+<meta property="og:description" content="One small step. A better you. Small daily challenges, personal goals and progress tracking. Free, private, no account needed.">
+<meta property="og:url" content="https://officil-onestep.github.io/OneStep/">
+<meta property="og:image" content="https://officil-onestep.github.io/OneStep/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OneStep logo with the slogan One small step. A better you.">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="OneStep – Daily Personal Growth App">
+<meta name="twitter:description" content="One small step. A better you. Small daily challenges, personal goals and progress tracking.">
+<meta name="twitter:image" content="https://officil-onestep.github.io/OneStep/og-image.png">
+<meta name="twitter:image:alt" content="OneStep logo with the slogan One small step. A better you.">
+<!-- Information for search engines (data only; it is not run as code) -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://officil-onestep.github.io/OneStep/#website",
+   "name": "OneStep",
+   "alternateName": "OneStep – Daily Personal Growth App",
+   "url": "https://officil-onestep.github.io/OneStep/",
+   "inLanguage": "en"
+  },
+  {
+   "@type": "WebApplication",
+   "@id": "https://officil-onestep.github.io/OneStep/#app",
+   "name": "OneStep",
+   "alternateName": "OneStep – Daily Personal Growth App",
+   "url": "https://officil-onestep.github.io/OneStep/",
+   "description": "A personal-growth app that helps people improve through small daily challenges, personal goals, progress tracking, and positive routines.",
+   "slogan": "One small step. A better you.",
+   "disambiguatingDescription": "A free personal growth and self-improvement web app with one small challenge each day.",
+   "applicationCategory": "LifestyleApplication",
+   "applicationSubCategory": "Personal growth and habit building",
+   "operatingSystem": "Any (runs in a web browser)",
+   "browserRequirements": "Requires JavaScript",
+   "inLanguage": "en",
+   "isAccessibleForFree": true,
+   "image": "https://officil-onestep.github.io/OneStep/og-image.png",
+   "screenshot": "https://officil-onestep.github.io/OneStep/og-image.png",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "featureList": [
+    "108 small daily personal growth challenges",
+    "Personal goals",
+    "Saved challenges and collections",
+    "Progress calendar and streaks",
+    "Private journal stored on your device",
+    "Works offline once installed"
+   ],
+   "isPartOf": {
+    "@id": "https://officil-onestep.github.io/OneStep/#website"
+   }
+  }
+ ]
+}
+</script>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="OneStep">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" href="favicon-48.png" sizes="48x48" type="image/png">
+<link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <script>
   /* Apply the saved theme before the page paints, so there is no light/dark flash. */
   (function () {
@@ -171,6 +250,9 @@ img, svg { display: block; }
    ========================================================================== */
 main { padding: 28px 0 56px; min-height: 60vh; }
 .view:focus { outline: none; }
+/* Page headings receive focus when you change page (so screen readers announce the new page);
+   they are not controls, so they don't need a focus outline. */
+h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus { outline: none; }
 .view-head { margin-bottom: 22px; }
 .view-head h1 { font-size: clamp(28px, 4vw, 38px); font-weight: 800; letter-spacing: -0.03em; }
 .view-head p { color: var(--muted); margin-top: 6px; max-width: 640px; }
@@ -302,6 +384,8 @@ textarea {
   border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); line-height: 1.55; font-size: 15px;
 }
 textarea:focus { outline: 2px solid var(--focus); outline-offset: 1px; border-color: var(--focus); }
+/* B-4: when the page scrolls a text box into view, keep room for the counter and Save button below it */
+textarea { scroll-margin: 16px 0 72px; }
 .form-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; flex-wrap: wrap; }
 .counter { font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .status-line { font-size: 13px; color: var(--muted); display: inline-flex; align-items: center; gap: 6px; min-height: 20px; }
@@ -473,6 +557,11 @@ legend { padding: 0; font-weight: 700; font-size: 14.5px; margin-bottom: 10px; }
 .danger-zone { border-color: color-mix(in srgb, var(--danger) 35%, var(--line)); }
 .storage-meta { font-size: 13px; color: var(--muted); margin-top: 12px; }
 
+.settings-sub { font-size: 15px; margin-top: 18px; }
+.install-steps { margin: 12px 0 0; padding-left: 22px; display: grid; gap: 6px; font-size: 14.5px; }
+.update-banner { align-items: center; margin-top: 14px; background: var(--brand-soft); color: var(--ink); border-color: transparent; }
+.update-banner .icon { color: var(--brand-text); }
+
 /* ==========================================================================
    10. Dialog, toast, loading, footer
    ========================================================================== */
@@ -512,6 +601,138 @@ dialog::backdrop { background: rgba(10, 18, 14, .45); }
 .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 20px; }
 
 /* ==========================================================================
+   10b. OneStep 3.0 components
+   ========================================================================== */
+/* Header menu (Settings, Help, Install) */
+.menu-wrap { position: relative; margin-left: 4px; }
+.menu-btn { border-radius: 12px; }
+.menu-btn[aria-expanded="true"] { background: var(--surface-2); }
+.app-menu {
+  position: absolute; right: 0; top: calc(100% + 8px); z-index: 50; min-width: 230px; list-style: none; margin: 0; padding: 6px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow);
+}
+.app-menu a { display: flex; align-items: center; gap: 10px; padding: 10px 12px; min-height: 44px; border-radius: 10px; color: var(--ink); text-decoration: none; font-weight: 650; font-size: 14.5px; }
+.app-menu a:hover, .app-menu a:focus-visible { background: var(--surface-2); }
+.app-menu a[aria-current="page"] { background: var(--brand-soft); color: var(--brand-text); }
+.app-menu .icon { width: 18px; height: 18px; color: var(--muted); }
+
+/* Shared bits */
+.card-head-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.view-head-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+.section-title { font-size: 15px; font-weight: 750; margin: 22px 0 10px; color: var(--ink); }
+.spacer { flex: 1; }
+.field-error { color: var(--danger); font-size: 13.5px; font-weight: 650; }
+.field-help { color: var(--muted); font-size: 13.5px; }
+input[type="text"], input[type="search"], input[type="number"], input[type="time"], select {
+  min-height: 44px; padding: 9px 12px; border-radius: 12px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font-size: 16px; max-width: 100%;
+}
+input:focus-visible, select:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; border-color: var(--focus); }
+.mini-list { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 8px; }
+.mini-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--line); }
+.mini-item p { font-weight: 700; font-size: 14.5px; line-height: 1.3; }
+.mini-item span { font-size: 12.5px; color: var(--muted); }
+.mini-item .btn { flex: none; }
+.whats-new-list { margin: 8px 0; padding-left: 18px; display: grid; gap: 4px; font-size: 14.5px; }
+.whats-new { background: var(--surface); border: 1px solid var(--brand); }
+
+/* Save (bookmark) button */
+.challenge-top-right { display: inline-flex; align-items: center; gap: 8px; }
+.fav-btn {
+  width: 40px; height: 40px; flex: none; display: grid; place-items: center; border-radius: 12px; border: 1px solid var(--line-strong);
+  background: var(--surface); color: var(--muted);
+}
+.fav-btn:hover { background: var(--surface-2); color: var(--ink); }
+.fav-btn .icon { width: 19px; height: 19px; }
+.fav-btn[aria-pressed="true"] { color: var(--brand-text); border-color: var(--brand); background: var(--brand-soft); }
+.fav-btn[aria-pressed="true"] .icon { fill: currentColor; }
+
+/* Discover */
+.search-box { position: relative; max-width: 520px; }
+.search-box .icon { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+.search-box input { width: 100%; padding-left: 42px; }
+.saved-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-weight: 650; font-size: 14px; }
+.ex-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+
+/* Dialogs */
+.dialog-wide { width: min(600px, calc(100vw - 24px)); max-height: calc(100vh - 32px); }
+.dialog-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+#cd-title { font-size: clamp(21px, 3vw, 26px); margin: 12px 0 10px; letter-spacing: -0.02em; }
+#cd-title:focus { outline: none; }
+.related-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.related-list button { width: 100%; text-align: left; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); font-weight: 650; min-height: 44px; }
+.related-list button:hover { background: var(--surface-3); }
+.related-list small { color: var(--muted); font-weight: 600; white-space: nowrap; }
+.inline-form { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.inline-form input { flex: 1 1 180px; }
+.col-list { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 8px; }
+.col-list li { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.col-list input { flex: 1 1 160px; }
+.form-grid { display: grid; gap: 8px; margin-top: 14px; }
+.form-grid fieldset { margin-top: 8px; }
+.radio-stack { display: grid; gap: 8px; }
+.check-inline { display: flex; gap: 10px; align-items: flex-start; font-size: 14.5px; margin-top: 4px; }
+.check-inline input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--brand); flex: none; }
+#goal-target { width: 110px; }
+
+/* Goals */
+.goal-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+.goal-card { padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+.goal-card h3 { font-size: 17.5px; font-weight: 760; line-height: 1.3; overflow-wrap: anywhere; }
+.goal-why { font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
+.goal-progress { font-size: 14px; color: var(--ink); font-weight: 650; }
+.goal-progress small { display: block; color: var(--muted); font-weight: 600; font-size: 13px; }
+.goal-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 6px; }
+.goal-card.is-paused, .goal-card.is-done { background: var(--surface-2); box-shadow: none; }
+.status-tag { font-size: 12px; font-weight: 750; padding: 4px 9px; border-radius: 999px; background: var(--surface-3); color: var(--muted); }
+.btn[aria-pressed="true"] { background: var(--brand-soft); color: var(--brand-text); border-color: var(--brand); }
+
+/* Calendar */
+.cal-day { border: 0; width: 100%; position: relative; cursor: pointer; }
+button.cal-day:hover { box-shadow: inset 0 0 0 2px var(--line-strong); }
+.cal-day[aria-pressed="true"] { outline: 3px solid var(--focus); outline-offset: 1px; }
+.cal-day .mk { position: absolute; bottom: 4px; left: 50%; transform: translateX(-50%); display: flex; gap: 3px; }
+.cal-day .mk i { width: 5px; height: 5px; border-radius: 50%; display: block; }
+.cal-day .mk .m-note { background: var(--accent); }
+.cal-day .mk .m-goal { background: transparent; box-shadow: inset 0 0 0 1.5px currentColor; }
+.cal-legend { list-style: none; padding: 0; margin: 10px 0 0; display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--muted); }
+.cal-legend li { display: inline-flex; align-items: center; gap: 6px; }
+.lg { width: 12px; height: 12px; border-radius: 4px; display: inline-block; }
+.lg-done { background: var(--brand); }
+.lg-note { background: var(--accent); border-radius: 50%; width: 8px; height: 8px; }
+.lg-goal { border-radius: 50%; width: 9px; height: 9px; box-shadow: inset 0 0 0 1.5px var(--muted); }
+.day-panel #day-heading:focus { outline: none; }
+.day-items { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 10px; }
+.day-items li { display: flex; gap: 10px; align-items: flex-start; font-size: 14.5px; }
+.day-items .icon { color: var(--brand-text); width: 18px; height: 18px; margin-top: 2px; flex: none; }
+.day-items .muted { color: var(--muted); }
+.cat-bars { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 10px; }
+.cat-bars li { display: grid; grid-template-columns: minmax(120px, 160px) 1fr 34px; gap: 10px; align-items: center; font-size: 13.5px; font-weight: 650; }
+.cat-bars .track { height: 10px; border-radius: 99px; background: var(--surface-3); overflow: hidden; }
+.cat-bars .fill { height: 100%; border-radius: 99px; background: var(--brand); }
+.cat-bars b { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Onboarding */
+.onboarding { padding: 26px; }
+.ob-progress { font-size: 13px; color: var(--muted); font-weight: 700; margin-bottom: 8px; }
+.ob-step h2 { font-size: clamp(21px, 3vw, 26px); letter-spacing: -0.02em; margin-bottom: 8px; }
+.ob-step h2:focus { outline: none; }
+.ob-step > p { color: var(--muted); margin-bottom: 14px; }
+.ob-art { width: 64px; height: 64px; border-radius: 18px; background: #1f5a47; display: grid; place-items: center; margin-bottom: 16px; }
+.ob-art svg { width: 36px; height: 36px; stroke: #c9e86f; stroke-width: 3; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Reminders */
+.reminder-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 10px 12px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); }
+.reminder-row label { display: grid; gap: 2px; font-size: 14.5px; }
+.reminder-row .card-sub { margin: 0; }
+
+/* Help */
+.help-stack { display: grid; gap: 12px; max-width: 760px; }
+.help-stack details.explainer { margin-top: 0; }
+
+/* Larger text option: enlarges the page content; the menu bars keep their size */
+.text-large main { zoom: 1.15; }
+
+/* ==========================================================================
    11. Responsive
    ========================================================================== */
 @media (max-width: 1000px) {
@@ -525,6 +746,11 @@ dialog::backdrop { background: rgba(10, 18, 14, .45); }
 }
 @media (max-width: 720px) {
   :root { --nav-h: 66px; }
+  .menu-wrap { margin-left: auto; }
+  .reminder-row { grid-template-columns: 1fr auto; }
+  .reminder-row label { grid-column: 1 / -1; }
+  .cat-bars li { grid-template-columns: minmax(100px, 130px) 1fr 30px; }
+  .goal-list { grid-template-columns: 1fr; }
   .container { padding: 0 16px; }
   .header-inner { height: 60px; }
   /* A backdrop-filter on the header would make the fixed bottom navigation
@@ -540,6 +766,8 @@ dialog::backdrop { background: rgba(10, 18, 14, .45); }
   .nav-list li { flex: 1; }
   .nav-link { flex-direction: column; gap: 3px; padding: 6px 2px; font-size: 11.5px; width: 100%; justify-content: center; border-radius: 12px; }
   .nav-link .icon { width: 22px; height: 22px; }
+  /* B-4: while typing, the bottom bar is hidden so it can never sit on top of the text box above the keyboard */
+  .is-typing .main-nav { display: none; }
   .nav-link[aria-current="page"] { background: var(--brand-soft); color: var(--brand-text); box-shadow: none; }
   [data-theme="dark"] .nav-link[aria-current="page"] { background: var(--brand-soft); }
   main { padding-top: 18px; }
@@ -609,6 +837,19 @@ dialog::backdrop { background: rgba(10, 18, 14, .45); }
     <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 4c.6 3.8 2.2 5.4 6 6-3.8.6-5.4 2.2-6 6-.6-3.8-2.2-5.4-6-6 3.8-.6 5.4-2.2 6-6Z"/><path d="M18.5 15.5c.3 1.6 1 2.3 2.5 2.5-1.5.3-2.2 1-2.5 2.5-.3-1.5-1-2.2-2.5-2.5 1.5-.2 2.2-.9 2.5-2.5Z"/></symbol>
     <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
     <symbol id="i-device" viewBox="0 0 24 24"><rect x="6.5" y="3" width="11" height="18" rx="2.5"/><path d="M11 17.5h2"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5H15v-6h-6v6H5.5A1.5 1.5 0 0 1 4 19Z"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></symbol>
+    <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6.5 4h11v16.5L12 16.8l-5.5 3.7Z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.8 20c.9-3.7 3.7-5.8 7.2-5.8s6.3 2.1 7.2 5.8"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.4a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.1-2.4 3.7M12 16.8v.2"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5Z"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5.5 21V4.5M5.5 4.5h11l-2 4 2 4h-11"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6.5 16.5V11a5.5 5.5 0 0 1 11 0v5.5l1.5 1.5H5Z"/><path d="M10 20.5h4"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 7a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v8.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2Z"/></symbol>
     <symbol id="i-cloud-off" viewBox="0 0 24 24"><path d="M7 18.5h10.5a3.5 3.5 0 0 0 .9-6.9A5.5 5.5 0 0 0 8.2 9.4 4.5 4.5 0 0 0 7 18.5Z"/><path d="m4 4 16 16"/></symbol>
   </defs>
 </svg>
@@ -621,14 +862,22 @@ dialog::backdrop { background: rgba(10, 18, 14, .45); }
     </a>
     <nav class="main-nav" aria-label="Main">
       <ul class="nav-list">
-        <li><a class="nav-link" href="#today" data-view="today"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg><span>Today</span></a></li>
-        <li><a class="nav-link" href="#explore" data-view="explore"><svg class="icon" aria-hidden="true"><use href="#i-compass"/></svg><span>Explore</span></a></li>
-        <li><a class="nav-link" href="#progress" data-view="progress"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg><span>Progress</span></a></li>
+        <li><a class="nav-link" href="#today" data-view="today"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg><span>Home</span></a></li>
+        <li><a class="nav-link" href="#discover" data-view="discover"><svg class="icon" aria-hidden="true"><use href="#i-compass"/></svg><span>Discover</span></a></li>
+        <li><a class="nav-link" href="#goals" data-view="goals"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg><span>Goals</span></a></li>
+        <li><a class="nav-link" href="#calendar" data-view="calendar"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg><span>Calendar</span></a></li>
         <li><a class="nav-link" href="#journal" data-view="journal"><svg class="icon" aria-hidden="true"><use href="#i-journal"/></svg><span>Journal</span></a></li>
-        <li><a class="nav-link" href="#settings" data-view="settings"><svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg><span>Settings</span></a></li>
       </ul>
     </nav>
-    <span class="privacy-pill"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>Your data stays on this device</span>
+    <span class="privacy-pill"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>Private to this device</span>
+    <div class="menu-wrap">
+      <button class="icon-btn menu-btn" type="button" id="menu-btn" aria-expanded="false" aria-controls="app-menu" aria-label="Settings and help"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg></button>
+      <ul class="app-menu" id="app-menu" hidden>
+        <li><a href="#settings" data-view="settings"><svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg>Settings</a></li>
+        <li><a href="#help" data-view="help"><svg class="icon" aria-hidden="true"><use href="#i-help"/></svg>Help and accessibility</a></li>
+        <li><a href="#settings-install" id="menu-install"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Install OneStep</a></li>
+      </ul>
+    </div>
   </div>
 </header>
 
@@ -656,6 +905,11 @@ dialog::backdrop { background: rgba(10, 18, 14, .45); }
       </div>
     </div>
 
+    <div class="banner update-banner" id="update-banner" role="status" hidden>
+      <svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg>
+      <p>A new version of OneStep is ready. Updating takes a second and keeps all your progress.</p>
+      <button class="btn btn-primary btn-sm" type="button" id="update-now">Update now</button>
+    </div>
     <div class="banner-area" id="banner-area" aria-live="polite"></div>
 
     <!-- ================= TODAY ================= -->
@@ -667,6 +921,19 @@ dialog::backdrop { background: rgba(10, 18, 14, .45); }
         </div>
         <p class="motivation"><svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg><span id="motivation-text"></span></p>
       </div>
+
+      <section class="card welcome whats-new" id="whatsnew-card" aria-labelledby="whatsnew-heading" hidden>
+        <div>
+          <h2 id="whatsnew-heading">New in OneStep 3.0</h2>
+          <ul class="whats-new-list">
+            <li><strong>Goals:</strong> set a gentle weekly or monthly target, or none at all.</li>
+            <li><strong>Saved challenges:</strong> keep challenges for later and group them into collections.</li>
+            <li><strong>Calendar:</strong> see your steps, reflections and goals day by day.</li>
+          </ul>
+          <p class="card-sub">Everything you had before is still here, and new data stays on this device too.</p>
+        </div>
+        <button class="btn btn-secondary btn-sm" type="button" id="whatsnew-dismiss">Got it</button>
+      </section>
 
       <section class="card welcome" id="welcome-card" aria-labelledby="welcome-heading" hidden>
         <div>
@@ -684,7 +951,10 @@ dialog::backdrop { background: rgba(10, 18, 14, .45); }
         <article class="card challenge-card" id="challenge-card" aria-labelledby="challenge-title">
           <div class="challenge-top">
             <span class="eyebrow" id="challenge-eyebrow">Today's step</span>
-            <span class="cat-badge" id="challenge-cat"></span>
+            <span class="challenge-top-right">
+              <span class="cat-badge" id="challenge-cat"></span>
+              <button class="fav-btn" type="button" id="challenge-fav" aria-pressed="false" hidden><svg class="icon" aria-hidden="true"><use href="#i-bookmark"/></svg><span class="visually-hidden">Save for later</span></button>
+            </span>
           </div>
           <h2 id="challenge-title">Today’s step</h2>
           <ul class="meta-row">
@@ -717,7 +987,7 @@ dialog::backdrop { background: rgba(10, 18, 14, .45); }
               </div>
               <div class="button-row">
                 <button class="btn btn-primary btn-sm" type="submit" id="reflection-save">Save reflection</button>
-                <a class="btn btn-ghost btn-sm" href="#progress">See your progress</a>
+                <a class="btn btn-ghost btn-sm" href="#calendar">See your progress</a>
               </div>
             </form>
           </div>
@@ -744,34 +1014,81 @@ dialog::backdrop { background: rgba(10, 18, 14, .45); }
               <div class="mini-stat"><b id="glance-longest">0</b><span>Longest streak</span></div>
               <div class="mini-stat"><b id="glance-total">0</b><span>Steps completed</span></div>
             </div>
-            <div class="button-row"><a class="btn-link" href="#progress">How streaks work</a></div>
+            <div class="button-row"><a class="btn-link" href="#calendar-streaks">How streaks work</a></div>
+          </section>
+
+          <section class="card card-pad" aria-labelledby="home-goals-heading">
+            <div class="card-head-row"><h2 class="card-title" id="home-goals-heading">Your goals</h2><a class="btn-link" href="#goals">All goals</a></div>
+            <ul class="mini-list" id="home-goals"></ul>
+            <p class="card-sub" id="home-goals-empty" hidden>No active goals. <a href="#goals">Set a gentle goal</a> when you're ready.</p>
+          </section>
+
+          <section class="card card-pad" aria-labelledby="home-saved-heading">
+            <div class="card-head-row"><h2 class="card-title" id="home-saved-heading">Saved for later</h2><a class="btn-link" href="#discover-saved">See all</a></div>
+            <ul class="mini-list" id="home-saved"></ul>
+            <p class="card-sub" id="home-saved-empty" hidden>Tap the bookmark on any challenge in Discover to save it here.</p>
           </section>
         </div>
       </div>
     </section>
 
     <!-- ================= EXPLORE ================= -->
-    <section class="view" id="view-explore" data-view="explore" aria-labelledby="explore-heading" hidden>
+    <section class="view" id="view-discover" data-view="discover" aria-labelledby="discover-heading" hidden>
       <div class="view-head">
-        <h1 id="explore-heading" tabindex="-1">Explore challenges</h1>
-        <p>Browse every challenge by category. Found one you like? Make it today's step.</p>
+        <h1 id="discover-heading" tabindex="-1">Discover</h1>
+        <p>Browse all 108 challenges. Save the ones you like for later, or make one today's step.</p>
       </div>
       <div class="explore-tools">
-        <div class="chip-row" id="explore-filters" role="group" aria-label="Filter by category"></div>
+        <div class="search-box">
+          <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+          <label class="visually-hidden" for="discover-search">Search challenges</label>
+          <input type="search" id="discover-search" placeholder="Search challenges" autocomplete="off" enterkeyhint="search">
+        </div>
+        <div class="chip-row" id="explore-filters" role="group" aria-label="Filter challenges"></div>
+        <div class="saved-tools" id="saved-tools" hidden>
+          <label for="collection-filter">Collection</label>
+          <select id="collection-filter"></select>
+          <button class="btn btn-ghost btn-sm" type="button" id="manage-collections"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-folder"/></svg>Manage collections</button>
+        </div>
         <p class="result-count" id="explore-count" aria-live="polite"></p>
       </div>
       <ul class="challenge-list" id="explore-list"></ul>
       <div class="card empty" id="explore-empty" hidden>
         <div class="empty-art"><svg class="icon" aria-hidden="true"><use href="#i-compass"/></svg></div>
-        <h2>No challenges here yet</h2>
-        <p>This category doesn't have any challenges at the moment. Try another category.</p>
+        <h2 id="explore-empty-title">Nothing found</h2>
+        <p id="explore-empty-text">Try a different word or another category.</p>
       </div>
     </section>
 
-    <!-- ================= PROGRESS ================= -->
-    <section class="view" id="view-progress" data-view="progress" aria-labelledby="progress-heading" hidden>
+    <!-- ================= GOALS ================= -->
+    <section class="view" id="view-goals" data-view="goals" aria-labelledby="goals-heading" hidden>
+      <div class="view-head view-head-row">
+        <div>
+          <h1 id="goals-heading" tabindex="-1">My goals</h1>
+          <p>Set gentle goals for the things you care about. A number is optional, and goals stay private on this device.</p>
+        </div>
+        <button class="btn btn-primary" type="button" id="new-goal"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>New goal</button>
+      </div>
+      <h2 class="section-title" id="goals-active-heading">Active</h2>
+      <ul class="goal-list" id="goals-active" aria-labelledby="goals-active-heading"></ul>
+      <div class="card empty" id="goals-empty" hidden>
+        <div class="empty-art"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg></div>
+        <h2>No goals yet</h2>
+        <p>A goal can be as simple as “Read more”. Add a weekly or monthly target if it helps, or just keep track.</p>
+        <button class="btn btn-primary btn-sm" type="button" id="new-goal-empty"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Create your first goal</button>
+      </div>
+      <div id="goals-other-wrap" hidden>
+        <h2 class="section-title" id="goals-paused-heading">Paused</h2>
+        <ul class="goal-list" id="goals-paused" aria-labelledby="goals-paused-heading"></ul>
+        <h2 class="section-title" id="goals-done-heading">Completed</h2>
+        <ul class="goal-list" id="goals-done" aria-labelledby="goals-done-heading"></ul>
+      </div>
+    </section>
+
+    <!-- ================= CALENDAR (includes progress) ================= -->
+    <section class="view" id="view-calendar" data-view="calendar" aria-labelledby="calendar-heading" hidden>
       <div class="view-head">
-        <h1 id="progress-heading" tabindex="-1">Your progress</h1>
+        <h1 id="calendar-heading" tabindex="-1">Calendar and progress</h1>
         <p>Every completed step is counted here. Missed days never erase what you've already done.</p>
       </div>
 
@@ -784,12 +1101,6 @@ dialog::backdrop { background: rgba(10, 18, 14, .45); }
       </div>
 
       <div class="progress-grid">
-        <section class="card card-pad" aria-labelledby="week-heading">
-          <h2 class="card-title" id="week-heading">Weekly progress</h2>
-          <p class="card-sub" id="week-sub"></p>
-          <ol class="week-bars" id="week-bars" aria-label="Completed days in the last 7 days"></ol>
-        </section>
-
         <section class="card card-pad" aria-labelledby="month-heading">
           <div class="cal-head">
             <div>
@@ -801,11 +1112,34 @@ dialog::backdrop { background: rgba(10, 18, 14, .45); }
               <button class="icon-btn" type="button" id="month-next" aria-label="Next month"><svg class="icon" aria-hidden="true"><use href="#i-chev-right"/></svg></button>
             </div>
           </div>
-          <table class="calendar" id="calendar" aria-describedby="month-summary">
+          <table class="calendar" id="calendar" aria-describedby="month-summary" role="grid">
             <thead><tr id="calendar-head"></tr></thead>
             <tbody id="calendar-body"></tbody>
           </table>
           <p class="cal-summary" id="month-summary" aria-live="polite"></p>
+          <ul class="cal-legend" aria-label="Calendar key">
+            <li><span class="lg lg-done" aria-hidden="true"></span>Step completed</li>
+            <li><span class="lg lg-note" aria-hidden="true"></span>Reflection</li>
+            <li><span class="lg lg-goal" aria-hidden="true"></span>Goal logged</li>
+          </ul>
+        </section>
+
+        <section class="card card-pad day-panel" aria-labelledby="day-heading">
+          <h2 class="card-title" id="day-heading" tabindex="-1">Today</h2>
+          <p class="card-sub">Choose a day in the calendar to see what happened.</p>
+          <ul class="day-items" id="day-items" aria-live="polite"></ul>
+        </section>
+
+        <section class="card card-pad" aria-labelledby="week-heading">
+          <h2 class="card-title" id="week-heading">Weekly progress</h2>
+          <p class="card-sub" id="week-sub"></p>
+          <ol class="week-bars" id="week-bars" aria-label="Completed days in the last 7 days"></ol>
+        </section>
+
+        <section class="card card-pad" aria-labelledby="cats-heading">
+          <h2 class="card-title" id="cats-heading">Steps by category</h2>
+          <p class="card-sub" id="cats-sub"></p>
+          <ul class="cat-bars" id="cat-bars"></ul>
         </section>
       </div>
 
@@ -854,6 +1188,68 @@ dialog::backdrop { background: rgba(10, 18, 14, .45); }
       </div>
     </section>
 
+    <!-- ================= HELP ================= -->
+    <section class="view" id="view-help" data-view="help" aria-labelledby="help-heading" hidden>
+      <div class="view-head">
+        <h1 id="help-heading" tabindex="-1">Help and accessibility</h1>
+        <p>Short answers about how OneStep works. Nothing here sends any information anywhere.</p>
+      </div>
+      <div class="help-stack">
+        <details class="card explainer" open><summary>Getting started <svg class="icon" aria-hidden="true"><use href="#i-chev-down"/></svg></summary>
+          <div class="explainer-body"><ul>
+            <li>Home shows one small step for today. Most take 2 to 20 minutes.</li>
+            <li>Do it whenever it suits you, then tap <strong>Mark as done</strong>. You can add a short private reflection afterwards.</li>
+            <li>Don't like today's step? Tap <strong>Try a different step</strong>, or pick any challenge in Discover.</li>
+          </ul>
+          <div class="button-row"><button class="btn btn-secondary btn-sm" type="button" id="replay-onboarding">Show the welcome tour again</button></div></div>
+        </details>
+        <details class="card explainer"><summary>Saving challenges and collections <svg class="icon" aria-hidden="true"><use href="#i-chev-down"/></svg></summary>
+          <div class="explainer-body"><ul>
+            <li>Tap the bookmark on a challenge to save it. Saved challenges appear on Home and under <strong>Saved</strong> in Discover.</li>
+            <li>Open a saved challenge's details to put it into collections, such as “Weekend” or “Quick ones”.</li>
+          </ul></div>
+        </details>
+        <details class="card explainer"><summary>Goals <svg class="icon" aria-hidden="true"><use href="#i-chev-down"/></svg></summary>
+          <div class="explainer-body"><ul>
+            <li>A goal can have a weekly or monthly target (counted in days), or no number at all.</li>
+            <li>Tap <strong>Log today</strong> on days you worked on it. You can also let your daily OneStep steps in the goal's category count automatically.</li>
+            <li>Pause a goal when life gets busy, and resume it later. Nothing is lost and nothing is counted against you.</li>
+          </ul></div>
+        </details>
+        <details class="card explainer"><summary>Reminders <svg class="icon" aria-hidden="true"><use href="#i-chev-down"/></svg></summary>
+          <div class="explainer-body"><ul>
+            <li>OneStep doesn't send notifications yet. Instead, it can add a repeating reminder to your phone's or computer's calendar app.</li>
+            <li>Choose a time in Settings, tap <strong>Add to my calendar</strong>, then open the downloaded file and confirm in your calendar app.</li>
+            <li>To stop a reminder, delete the event in your calendar app. OneStep can't change it after it's added.</li>
+          </ul></div>
+        </details>
+        <details class="card explainer"><summary>Installing OneStep <svg class="icon" aria-hidden="true"><use href="#i-chev-down"/></svg></summary>
+          <div class="explainer-body"><ul>
+            <li><strong>Android, Windows, Mac (Chrome or Edge):</strong> use <a href="#settings-install">Install OneStep</a> in Settings, or “Install app” in the browser menu.</li>
+            <li><strong>iPhone and iPad:</strong> in Safari, tap Share, then <strong>Add to Home Screen</strong>. Installed, OneStep keeps your data even if you don't open it for a while.</li>
+            <li>Once installed, OneStep opens without an internet connection.</li>
+          </ul></div>
+        </details>
+        <details class="card explainer"><summary>Your data, backups and privacy <svg class="icon" aria-hidden="true"><use href="#i-chev-down"/></svg></summary>
+          <div class="explainer-body"><ul>
+            <li>Everything you do in OneStep (steps, reflections, goals, saved challenges and settings) is saved only in this browser on this device.</li>
+            <li>Nothing is uploaded. There are no accounts, ads or tracking.</li>
+            <li>To move to a new device or keep a safe copy, use <strong>Export backup</strong> in Settings, then <strong>Import backup</strong> on the other device. Backup files include your journal, so keep them private.</li>
+          </ul></div>
+        </details>
+        <details class="card explainer"><summary>Accessibility <svg class="icon" aria-hidden="true"><use href="#i-chev-down"/></svg></summary>
+          <div class="explainer-body"><ul>
+            <li><strong>Keyboard:</strong> Tab moves between controls, Enter or Space activates them, and Escape closes dialogs and menus. In the calendar, arrow keys move between days.</li>
+            <li><strong>Larger text:</strong> choose Large text in Settings, or use your device's zoom.</li>
+            <li><strong>Screen readers:</strong> buttons, calendar days and progress bars have spoken labels.</li>
+            <li><strong>Motion:</strong> animations are switched off when your device asks for reduced motion.</li>
+            <li><strong>Dark theme:</strong> follows your device, or choose it in Settings.</li>
+          </ul></div>
+        </details>
+        <p class="settings-note" id="help-version"></p>
+      </div>
+    </section>
+
     <!-- ================= SETTINGS ================= -->
     <section class="view" id="view-settings" data-view="settings" aria-labelledby="settings-heading" hidden>
       <div class="view-head">
@@ -882,15 +1278,59 @@ dialog::backdrop { background: rgba(10, 18, 14, .45); }
               <label><input type="radio" name="theme" value="dark"><span><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg>Dark</span></label>
             </div>
           </fieldset>
+          <fieldset>
+            <legend>Text size</legend>
+            <div class="segmented" id="textsize-options">
+              <label><input type="radio" name="textsize" value="normal"><span>Standard</span></label>
+              <label><input type="radio" name="textsize" value="large"><span>Large</span></label>
+            </div>
+          </fieldset>
+        </section>
+
+        <section class="card settings-section" id="settings-reminders" aria-labelledby="reminders-heading">
+          <h2 id="reminders-heading">Reminders</h2>
+          <p>OneStep doesn't send notifications yet. It can add a repeating reminder to your calendar app instead. Nothing is shared: the reminder is a file you open on this device.</p>
+          <div class="reminder-row">
+            <label for="rem-daily-time"><strong>Daily step reminder</strong><span class="card-sub">“Your next small step is ready.”</span></label>
+            <input type="time" id="rem-daily-time" value="09:00">
+            <button class="btn btn-secondary btn-sm" type="button" id="rem-daily-add"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-calendar"/></svg>Add to my calendar</button>
+          </div>
+          <div class="reminder-row">
+            <label for="rem-reflect-time"><strong>Reflection reminder</strong><span class="card-sub">“Take a moment to reflect on your day.”</span></label>
+            <input type="time" id="rem-reflect-time" value="20:30">
+            <button class="btn btn-secondary btn-sm" type="button" id="rem-reflect-add"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-calendar"/></svg>Add to my calendar</button>
+          </div>
+          <p class="settings-note" id="reminder-status" role="status"></p>
+          <p class="settings-note">Your device's time zone is used, so reminders follow you when you travel. To remove a reminder, delete it in your calendar app.</p>
+        </section>
+
+        <section class="card settings-section" id="settings-install" aria-labelledby="install-heading">
+          <h2 id="install-heading">Install OneStep</h2>
+          <p>Add OneStep to your home screen or computer so it opens like an app, even without an internet connection.</p>
+          <p class="settings-note" id="install-status" role="status"></p>
+          <div class="button-row" id="install-actions" hidden>
+            <button class="btn btn-primary" type="button" id="install-btn"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Install OneStep</button>
+          </div>
+          <ol class="install-steps" id="install-ios" hidden>
+            <li>Tap the <strong>Share</strong> button in Safari (the square with an arrow).</li>
+            <li>Choose <strong>Add to Home Screen</strong>.</li>
+            <li>Tap <strong>Add</strong>. Open OneStep from your Home Screen from now on: your progress there is kept even if you don't visit for a while.</li>
+          </ol>
+          <h3 class="settings-sub">Protect your saved data</h3>
+          <p class="settings-note" id="persist-status"></p>
+          <div class="button-row" id="persist-actions" hidden>
+            <button class="btn btn-secondary btn-sm" type="button" id="persist-btn"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>Ask this browser to keep my data</button>
+          </div>
         </section>
 
         <section class="card settings-section" aria-labelledby="data-heading">
           <h2 id="data-heading">Your data and privacy</h2>
           <ul class="data-facts">
-            <li><svg class="icon" aria-hidden="true"><use href="#i-device"/></svg><span>Your progress, reflections and settings are stored only in this browser on this device, using your browser's local storage.</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-device"/></svg><span>Your progress, reflections, goals, saved challenges and settings are stored only in this browser on this device, using your browser's local storage.</span></li>
             <li><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span>Nothing is sent to a server. There are no accounts, ads or tracking scripts.</span></li>
             <li><svg class="icon" aria-hidden="true"><use href="#i-cloud-off"/></svg><span>There is no cloud sync. Clearing your browser data, using private browsing, or switching to another browser or device means your progress won't be there.</span></li>
             <li><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span>To keep a copy, export a backup file. You can import it later in this or another browser.</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-device"/></svg><span>To open without internet, OneStep keeps a copy of its own app files on this device. Your progress and reflections are not part of that copy and are never sent anywhere.</span></li>
           </ul>
           <div class="button-row">
             <button class="btn btn-secondary" type="button" id="export-btn"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Export backup</button>
@@ -902,7 +1342,7 @@ dialog::backdrop { background: rgba(10, 18, 14, .45); }
 
         <section class="card settings-section danger-zone" aria-labelledby="reset-heading">
           <h2 id="reset-heading">Reset progress</h2>
-          <p>Permanently delete all completions, streaks, reflections and settings stored by OneStep in this browser. This can't be undone, so consider exporting a backup first.</p>
+          <p>Permanently delete all completions, streaks, reflections, goals, saved challenges and settings stored by OneStep in this browser. This can't be undone, so consider exporting a backup first.</p>
           <div class="button-row">
             <button class="btn btn-danger" type="button" id="reset-btn"><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg>Reset all local progress</button>
           </div>
@@ -914,7 +1354,7 @@ dialog::backdrop { background: rgba(10, 18, 14, .45); }
 
 <footer class="site-footer">
   <div class="container footer-inner">
-    <span>OneStep · One small step. A better you.</span>
+    <span><strong>OneStep</strong> · One small step. A better you. A daily personal growth app with small challenges, personal goals, progress tracking and positive routines.</span>
     <span id="footer-version">Free · Private · No account needed</span>
   </div>
 </footer>
@@ -930,6 +1370,119 @@ dialog::backdrop { background: rgba(10, 18, 14, .45); }
   </form>
 </dialog>
 
+<dialog id="challenge-dialog" class="dialog-wide" aria-labelledby="cd-title">
+  <div class="dialog-body">
+    <div class="dialog-top">
+      <span id="cd-cat"></span>
+      <button class="icon-btn" type="button" id="cd-close" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <h2 id="cd-title" tabindex="-1"></h2>
+    <ul class="meta-row"><li><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><span id="cd-time"></span></li><li id="cd-done-wrap"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span id="cd-done"></span></li></ul>
+    <p class="challenge-desc" id="cd-desc"></p>
+    <div class="why-box"><strong>Why it helps</strong><span id="cd-why"></span></div>
+    <div class="button-row" id="cd-actions"></div>
+    <fieldset id="cd-collections" hidden>
+      <legend>Collections</legend>
+      <div class="chip-row" id="cd-collection-list"></div>
+      <form class="inline-form" id="cd-new-collection" novalidate>
+        <label class="visually-hidden" for="cd-new-collection-name">New collection name</label>
+        <input type="text" id="cd-new-collection-name" maxlength="40" placeholder="New collection, e.g. Weekend">
+        <button class="btn btn-secondary btn-sm" type="submit">Add</button>
+      </form>
+    </fieldset>
+    <h3 class="section-title">Related challenges</h3>
+    <ul class="related-list" id="cd-related"></ul>
+  </div>
+</dialog>
+
+<dialog id="goal-dialog" class="dialog-wide" aria-labelledby="goal-dialog-title">
+  <form class="dialog-body" id="goal-form" novalidate>
+    <div class="dialog-top">
+      <h2 id="goal-dialog-title">New goal</h2>
+      <button class="icon-btn" type="button" id="goal-close" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="form-grid">
+      <label class="field-label" for="goal-title">What's your goal?</label>
+      <input type="text" id="goal-title" maxlength="80" required placeholder="For example: Read more" aria-describedby="goal-title-error">
+      <p class="field-error" id="goal-title-error" hidden>Please give your goal a short name.</p>
+
+      <label class="field-label" for="goal-category">Category <span class="counter">(optional)</span></label>
+      <select id="goal-category"></select>
+
+      <fieldset>
+        <legend>How would you like to track it?</legend>
+        <div class="radio-stack">
+          <label class="check-tile"><input type="radio" name="goal-cadence" value="weekly" checked><span>A weekly target</span></label>
+          <label class="check-tile"><input type="radio" name="goal-cadence" value="monthly"><span>A monthly target</span></label>
+          <label class="check-tile"><input type="radio" name="goal-cadence" value="none"><span>No number, just keep track</span></label>
+        </div>
+      </fieldset>
+      <div id="goal-target-wrap">
+        <label class="field-label" for="goal-target" id="goal-target-label">Days per week</label>
+        <input type="number" id="goal-target" min="1" max="7" value="3" inputmode="numeric">
+        <p class="field-help" id="goal-target-help">Count a day when you log the goal.</p>
+      </div>
+      <label class="check-inline" id="goal-steps-wrap"><input type="checkbox" id="goal-steps"> <span>Also count days when I complete a OneStep step in this category</span></label>
+
+      <label class="field-label" for="goal-why">Why it matters to you <span class="counter">(optional, private)</span></label>
+      <textarea id="goal-why" maxlength="200" rows="2" placeholder="A reason to come back to on busy days"></textarea>
+    </div>
+    <div class="dialog-actions">
+      <button class="btn btn-ghost btn-text-danger" type="button" id="goal-delete" hidden><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg>Delete goal</button>
+      <span class="spacer"></span>
+      <button class="btn btn-secondary" type="button" id="goal-cancel">Cancel</button>
+      <button class="btn btn-primary" type="submit" id="goal-save">Save goal</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="collections-dialog" aria-labelledby="col-title">
+  <div class="dialog-body">
+    <div class="dialog-top">
+      <h2 id="col-title">Collections</h2>
+      <button class="icon-btn" type="button" id="col-close" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <p>Rename or delete collections. Deleting a collection keeps the challenges saved.</p>
+    <ul class="col-list" id="col-list"></ul>
+  </div>
+</dialog>
+
+<dialog id="onboarding" class="dialog-wide" aria-labelledby="ob-title">
+  <div class="dialog-body onboarding">
+    <p class="ob-progress" id="ob-progress"></p>
+    <div class="ob-step" data-step="1">
+      <div class="ob-art" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 17h4.5v-4.5H14V8h5"/></svg></div>
+      <h2 id="ob-title" tabindex="-1">Welcome to OneStep</h2>
+      <p>One small, doable step each day: 2 to 20 minutes for your wellbeing, learning, creativity and more.</p>
+      <ul class="data-facts">
+        <li><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span>No account needed. Everything stays private on this device.</span></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg><span>Missing a day is normal. Your progress is never erased.</span></li>
+      </ul>
+    </div>
+    <div class="ob-step" data-step="2" hidden>
+      <h2 tabindex="-1">What would you like to focus on?</h2>
+      <p>Optional. Your daily step will come from these categories. You can change this any time in Settings.</p>
+      <div class="check-grid" id="ob-categories"></div>
+    </div>
+    <div class="ob-step" data-step="3" hidden>
+      <h2 tabindex="-1">Would a daily reminder help?</h2>
+      <p>Optional. OneStep can add a repeating reminder to your calendar app. You can also do this later in Settings.</p>
+      <div class="reminder-row">
+        <label for="ob-time"><strong>Reminder time</strong></label>
+        <input type="time" id="ob-time" value="09:00">
+        <button class="btn btn-secondary btn-sm" type="button" id="ob-add-reminder"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-calendar"/></svg>Add to my calendar</button>
+      </div>
+      <p class="settings-note" id="ob-reminder-status" role="status"></p>
+    </div>
+    <div class="dialog-actions">
+      <button class="btn btn-ghost" type="button" id="ob-skip">Skip</button>
+      <span class="spacer"></span>
+      <button class="btn btn-secondary" type="button" id="ob-back" hidden>Back</button>
+      <button class="btn btn-primary" type="button" id="ob-next">Get started</button>
+    </div>
+  </div>
+</dialog>
+
 <div class="toast-region" id="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
 
 <script>
@@ -941,7 +1494,7 @@ dialog::backdrop { background: rgba(10, 18, 14, .45); }
      Everything that a future version might change (packs, languages, cloud
      storage) is kept in clearly separated sections.
      ========================================================================== */
-  var APP_VERSION = '2.0.1';
+  var APP_VERSION = '3.0.0';
   var SCHEMA_VERSION = 2;
   var STORAGE_KEY = 'onestep:v2';
   var BACKUP_KEY = 'onestep:v2:damaged-backup';
@@ -951,7 +1504,19 @@ dialog::backdrop { background: rgba(10, 18, 14, .45); }
   var HISTORY_PAGE = 20;
   var JOURNAL_PAGE = 30;
   var MILESTONES = [3, 7, 14, 30, 60, 100, 180, 365];
-  var VIEWS = ['today', 'explore', 'progress', 'journal', 'settings'];
+  var VIEWS = ['today', 'discover', 'goals', 'calendar', 'journal', 'settings', 'help'];
+  /* Old addresses keep working: bookmarks to #explore or #progress open the new pages. */
+  var VIEW_ALIASES = { explore: 'discover', progress: 'calendar', home: 'today' };
+  /* OneStep 3.0 keeps its new data (goals, saved challenges, reminders, new preferences) in a
+     second record, so the original onestep:v2 record keeps exactly the same format. Older
+     versions of OneStep can still read everything they know about. */
+  var EXTRA_KEY = 'onestep:v3:plus';
+  var EXTRA_BACKUP_KEY = 'onestep:v3:plus:damaged-backup';
+  var GOAL_TITLE_MAX = 80;
+  var GOAL_WHY_MAX = 200;
+  var COLLECTION_NAME_MAX = 40;
+  var MAX_GOALS = 100;
+  var MAX_COLLECTIONS = 30;
 
   var CATEGORIES = [
     { id: 'growth',       label: 'Personal growth',     icon: 'i-growth' },
@@ -1183,11 +1748,12 @@ dialog::backdrop { background: rgba(10, 18, 14, .45); }
         else node.setAttribute(key, value === true ? '' : String(value));
       });
     }
-    for (var i = 2; i < arguments.length; i++) {
-      var child = arguments[i];
-      if (child === null || child === undefined || child === false) continue;
+    var add = function (child) {
+      if (child === null || child === undefined || child === false) return;
+      if (Array.isArray(child)) { child.forEach(add); return; }
       node.appendChild(typeof child === 'string' ? document.createTextNode(child) : child);
-    }
+    };
+    for (var i = 2; i < arguments.length; i++) add(arguments[i]);
     return node;
   }
   function svgIcon(id, extraClass) {
@@ -1466,6 +2032,217 @@ dialog::backdrop { background: rgba(10, 18, 14, .45); }
   }
 
   /* ==========================================================================
+     7b. OneStep 3.0 data: goals, saved challenges, collections, reminders
+     ========================================================================== */
+  function defaultExtras() {
+    return {
+      schema: 1,
+      favorites: [],     // { challengeId, addedAt, collections: [collectionId] }
+      collections: [],   // { id, name, createdAt }
+      goals: [],         // { id, title, why, category, cadence: weekly|monthly|none, target, countSteps, status: active|paused|completed, createdAt, updatedAt, pausedAt, completedAt }
+      goalLogs: [],      // { id, goalId, date } one per goal per day
+      reminders: { daily: null, reflection: null },  // { time: 'HH:MM', addedAt } when added to a calendar
+      prefs: { textSize: 'normal' },
+      ui: { onboarded: false, whatsNew: '', discoverSaved: false, discoverCollection: 'all' }
+    };
+  }
+  function cleanLine(text, max) {
+    if (typeof text !== 'string') return '';
+    return text.replace(/[\u0000-\u001F\u007F]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max);
+  }
+  function validTime(t) { return typeof t === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(t); }
+  function validateExtras(raw) {
+    var issues = [];
+    var ex = defaultExtras();
+    if (!isObject(raw)) { if (raw !== undefined && raw !== null) issues.push('Goal and saved-challenge data was not in the expected format.'); return { extras: ex, issues: issues }; }
+    var colIds = {};
+    (Array.isArray(raw.collections) ? raw.collections : []).forEach(function (c) {
+      if (!isObject(c) || typeof c.id !== 'string' || c.id.length > 100 || colIds[c.id]) return;
+      var name = cleanLine(c.name, COLLECTION_NAME_MAX);
+      if (!name || ex.collections.length >= MAX_COLLECTIONS) return;
+      colIds[c.id] = true;
+      ex.collections.push({ id: c.id, name: name, createdAt: validIso(c.createdAt) ? c.createdAt : new Date().toISOString() });
+    });
+    var favSeen = {};
+    (Array.isArray(raw.favorites) ? raw.favorites : []).forEach(function (f) {
+      if (!isObject(f) || !CHALLENGE_BY_ID[f.challengeId] || favSeen[f.challengeId]) return;
+      favSeen[f.challengeId] = true;
+      var cols = Array.isArray(f.collections) ? f.collections.filter(function (id, i, arr) { return colIds[id] && arr.indexOf(id) === i; }) : [];
+      ex.favorites.push({ challengeId: f.challengeId, addedAt: validIso(f.addedAt) ? f.addedAt : new Date().toISOString(), collections: cols });
+    });
+    var goalIds = {}, dropped = 0;
+    (Array.isArray(raw.goals) ? raw.goals : []).forEach(function (g) {
+      if (!isObject(g) || typeof g.id !== 'string' || g.id.length > 100 || goalIds[g.id] || ex.goals.length >= MAX_GOALS) { dropped++; return; }
+      var title = cleanLine(g.title, GOAL_TITLE_MAX);
+      if (!title) { dropped++; return; }
+      var cadence = (g.cadence === 'weekly' || g.cadence === 'monthly' || g.cadence === 'none') ? g.cadence : 'none';
+      var maxT = cadence === 'weekly' ? 7 : 31;
+      var target = cadence === 'none' ? null : Math.min(maxT, Math.max(1, Math.round(+g.target) || 1));
+      var status = (g.status === 'active' || g.status === 'paused' || g.status === 'completed') ? g.status : 'active';
+      goalIds[g.id] = true;
+      ex.goals.push({
+        id: g.id, title: title, why: cleanLine(g.why, GOAL_WHY_MAX),
+        category: CATEGORY_BY_ID[g.category] ? g.category : null,
+        cadence: cadence, target: target, countSteps: g.countSteps === true && !!CATEGORY_BY_ID[g.category],
+        status: status,
+        createdAt: validIso(g.createdAt) ? g.createdAt : new Date().toISOString(),
+        updatedAt: validIso(g.updatedAt) ? g.updatedAt : null,
+        pausedAt: validIso(g.pausedAt) ? g.pausedAt : null,
+        completedAt: validIso(g.completedAt) ? g.completedAt : null
+      });
+    });
+    if (dropped) issues.push(dropped + ' damaged ' + plural(dropped, 'goal was', 'goals were') + ' removed.');
+    var logSeen = {};
+    (Array.isArray(raw.goalLogs) ? raw.goalLogs : []).slice(0, 100000).forEach(function (l) {
+      if (!isObject(l) || !goalIds[l.goalId] || !Dates.isValid(l.date)) return;
+      var k = l.goalId + '|' + l.date;
+      if (logSeen[k]) return;
+      logSeen[k] = true;
+      ex.goalLogs.push({ id: (typeof l.id === 'string' && l.id.length < 100) ? l.id : uid('log'), goalId: l.goalId, date: l.date });
+    });
+    if (isObject(raw.reminders)) {
+      ['daily', 'reflection'].forEach(function (k) {
+        var r = raw.reminders[k];
+        if (isObject(r) && validTime(r.time)) ex.reminders[k] = { time: r.time, addedAt: validIso(r.addedAt) ? r.addedAt : null };
+      });
+    }
+    if (isObject(raw.prefs) && (raw.prefs.textSize === 'large' || raw.prefs.textSize === 'normal')) ex.prefs.textSize = raw.prefs.textSize;
+    if (isObject(raw.ui)) {
+      ex.ui.onboarded = raw.ui.onboarded === true;
+      ex.ui.whatsNew = typeof raw.ui.whatsNew === 'string' ? raw.ui.whatsNew.slice(0, 20) : '';
+      ex.ui.discoverSaved = raw.ui.discoverSaved === true;
+      ex.ui.discoverCollection = (raw.ui.discoverCollection === 'all' || colIds[raw.ui.discoverCollection]) ? raw.ui.discoverCollection : 'all';
+    }
+    return { extras: ex, issues: issues };
+  }
+  var memoryExtras = null;
+  function loadExtras() {
+    if (!Storage.available) return memoryExtras ? deepCopy(memoryExtras) : defaultExtras();
+    var raw = Storage.get(EXTRA_KEY);
+    if (raw === null) return defaultExtras();
+    var parsed;
+    try { parsed = JSON.parse(raw); }
+    catch (e) {
+      Storage.set(EXTRA_BACKUP_KEY, raw.slice(0, 500000));
+      var fresh = defaultExtras();
+      Storage.set(EXTRA_KEY, JSON.stringify(fresh));
+      addNotice('extras-corrupt', 'Your saved goals and saved challenges were damaged and couldn\u2019t be read. A copy of the damaged data was kept in this browser. Your steps, streaks and journal are not affected.');
+      return fresh;
+    }
+    var result = validateExtras(parsed);
+    if (result.issues.length) {
+      Storage.set(EXTRA_KEY, JSON.stringify(result.extras));
+      addNotice('extras-repaired', 'Some goal or saved-challenge data was damaged and has been repaired. ' + result.issues.join(' '));
+    }
+    return result.extras;
+  }
+  /* Same safety as update(): re-read the latest saved data first, so two tabs never overwrite each other. */
+  function updateExtras(change) {
+    var fresh = loadExtras();
+    var draft = deepCopy(fresh);
+    var outcome = change(draft);
+    if (outcome === false) { extras = fresh; renderAll(); return false; }
+    if (Storage.available) {
+      if (!Storage.set(EXTRA_KEY, JSON.stringify(draft))) {
+        extras = fresh; renderAll();
+        toast('Couldn\u2019t save. Your browser storage may be full or blocked.', 'error');
+        return false;
+      }
+    } else {
+      memoryExtras = deepCopy(draft);
+    }
+    extras = draft;
+    renderAll();
+    return true;
+  }
+
+  /* Saved challenges */
+  function favoriteOf(ex, challengeId) {
+    for (var i = 0; i < ex.favorites.length; i++) if (ex.favorites[i].challengeId === challengeId) return ex.favorites[i];
+    return null;
+  }
+  /* Goals */
+  function weekRange(todayKey) { var start = Dates.addDays(todayKey, -Dates.weekdayIndexMon0(todayKey)); return { from: start, to: Dates.addDays(start, 6) }; }
+  function monthRange(todayKey) { var p = Dates.parse(todayKey); return { from: todayKey.slice(0, 8) + '01', to: todayKey.slice(0, 8) + Dates.pad(Dates.daysInMonth(p.y, p.m)) }; }
+  /* Days a goal was worked on: logged days, plus (if chosen) days with a completed step in its category. */
+  function goalDays(goal, st, ex) {
+    var days = {};
+    ex.goalLogs.forEach(function (l) { if (l.goalId === goal.id) days[l.date] = true; });
+    if (goal.countSteps && goal.category) {
+      st.completions.forEach(function (cmp) { var ch = CHALLENGE_BY_ID[cmp.challengeId]; if (ch && ch.cat === goal.category) days[cmp.date] = true; });
+    }
+    return days;
+  }
+  function countDays(days, range) {
+    var n = 0;
+    Object.keys(days).forEach(function (d) { if (d >= range.from && d <= range.to) n++; });
+    return n;
+  }
+  function goalProgress(goal, todayKey) {
+    var days = goalDays(goal, state, extras);
+    var total = Object.keys(days).length;
+    var range = goal.cadence === 'weekly' ? weekRange(todayKey) : goal.cadence === 'monthly' ? monthRange(todayKey) : null;
+    var inPeriod = range ? countDays(days, range) : null;
+    return { total: total, inPeriod: inPeriod, target: goal.target, loggedToday: ex_loggedOn(goal.id, todayKey), stepToday: !!days[todayKey] && !ex_loggedOn(goal.id, todayKey) };
+  }
+  function ex_loggedOn(goalId, dateKey) {
+    for (var i = 0; i < extras.goalLogs.length; i++) if (extras.goalLogs[i].goalId === goalId && extras.goalLogs[i].date === dateKey) return true;
+    return false;
+  }
+  function goalProgressText(goal, pr) {
+    var periodWord = goal.cadence === 'weekly' ? 'this week' : 'this month';
+    if (goal.cadence === 'none') return { main: pr.total + ' ' + plural(pr.total, 'day', 'days') + ' so far', sub: 'No target, just keeping track.' };
+    var main = pr.inPeriod + ' of ' + pr.target + ' ' + plural(pr.target, 'day', 'days') + ' ' + periodWord;
+    var sub = pr.inPeriod >= pr.target ? 'Target reached ' + periodWord + '. Anything more is a bonus.' : (pr.total ? pr.total + ' ' + plural(pr.total, 'day', 'days') + ' in total.' : 'Every day you log counts.');
+    return { main: main, sub: sub };
+  }
+
+  /* Files the person downloads (backups, calendar reminders). The link stays valid until the
+     next file of the same kind is made, because iPhone Safari asks "Download?" first (B-3). */
+  var downloadUrls = {};
+  function downloadFile(kind, filename, content, mime) {
+    var blob = new Blob([content], { type: mime });
+    if (downloadUrls[kind]) URL.revokeObjectURL(downloadUrls[kind]);
+    var url = downloadUrls[kind] = URL.createObjectURL(blob);
+    var a = el('a', { href: url, download: filename });
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  }
+  /* A calendar file with a repeating daily event at the chosen local time. No time zone is
+     written, so calendar apps use the device's own time zone ("floating" time). */
+  function reminderIcs(kind, time) {
+    var hm = time.split(':');
+    var start = Dates.today().replace(/-/g, '') + 'T' + hm[0] + hm[1] + '00';
+    var now = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z');
+    var title = kind === 'daily' ? 'OneStep: your next small step is ready' : 'OneStep: take a moment to reflect on your day';
+    var desc = kind === 'daily'
+      ? 'Open OneStep when you have a few minutes. You can delete this reminder in your calendar app at any time.'
+      : 'A quiet moment to notice how today went. Your reflections stay private in OneStep. You can delete this reminder at any time.';
+    var link = location.origin + location.pathname;
+    var lines = [
+      'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//OneStep//Reminders//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+      'BEGIN:VEVENT',
+      'UID:onestep-' + kind + '-' + Date.now() + '@onestep.local',
+      'DTSTAMP:' + now,
+      'DTSTART:' + start,
+      'DURATION:PT5M',
+      'RRULE:FREQ=DAILY',
+      'SUMMARY:' + title,
+      'DESCRIPTION:' + desc.replace(/,/g, '\\,'),
+      'URL:' + link,
+      'TRANSP:TRANSPARENT',
+      'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + title, 'TRIGGER:PT0M', 'END:VALARM',
+      'END:VEVENT', 'END:VCALENDAR'
+    ];
+    return lines.join('\r\n') + '\r\n';
+  }
+  function formatTime(t) {
+    var hm = t.split(':');
+    return new Date(2024, 0, 1, +hm[0], +hm[1]).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
+  }
+
+  /* ==========================================================================
      8. Challenge selection
      ========================================================================== */
   function activeCategories(st) {
@@ -1581,6 +2358,7 @@ dialog::backdrop { background: rgba(10, 18, 14, .45); }
      10. Rendering
      ========================================================================== */
   var state = null;
+  var extras = null;
   var currentDay = Dates.today();
   var currentView = 'today';
   var celebrate = false;
@@ -1599,19 +2377,24 @@ dialog::backdrop { background: rgba(10, 18, 14, .45); }
     var todayKey = Dates.today();
     var stats = computeStats(state, todayKey);
     applyTheme(state.settings.theme);
+    document.documentElement.classList.toggle('text-large', extras.prefs.textSize === 'large');
     renderToday(todayKey, stats);
     renderStreakCard(todayKey, stats);
+    renderHomeExtras(todayKey);
     renderBanners();
+    if ($('challenge-dialog').open) renderChallengeDialog();
     VIEWS.forEach(function (v) { if (v !== 'today') staleViews[v] = true; });
     renderView(currentView, todayKey, stats);
   }
   function renderView(name, todayKey, stats) {
     if (name === 'today') return;
     todayKey = todayKey || Dates.today();
-    if (name === 'explore') renderExplore(todayKey);
-    else if (name === 'progress') renderProgress(todayKey, stats || computeStats(state, todayKey));
+    if (name === 'discover') renderExplore(todayKey);
+    else if (name === 'goals') renderGoals();
+    else if (name === 'calendar') renderProgress(todayKey, stats || computeStats(state, todayKey));
     else if (name === 'journal') renderJournal();
     else if (name === 'settings') renderSettings();
+    else if (name === 'help') renderHelp();
     staleViews[name] = false;
   }
 
@@ -1653,6 +2436,14 @@ dialog::backdrop { background: rgba(10, 18, 14, .45); }
       $('challenge-why').textContent = 'Every completed step counts towards your streak and history.';
     }
     $('challenge-eyebrow').textContent = info.chosen ? 'Your chosen step for today' : 'Today\u2019s step';
+    var favBtn = $('challenge-fav');
+    favBtn.hidden = !ch;
+    if (ch) {
+      var isSaved = !!favoriteOf(extras, ch.id);
+      favBtn.setAttribute('aria-pressed', String(isSaved));
+      favBtn.querySelector('.visually-hidden').textContent = isSaved ? 'Saved. Remove from saved' : 'Save for later';
+      favBtn.title = isSaved ? 'Saved' : 'Save for later';
+    }
 
     // Notices about the pool
     var notice = $('challenge-notice');
@@ -1745,55 +2536,230 @@ dialog::backdrop { background: rgba(10, 18, 14, .45); }
     $('glance-total').textContent = stats.total;
   }
 
+  /* ---------- Discover ---------- */
+  var discoverQuery = '';
+  function challengeMatches(ch, q) {
+    if (!q) return true;
+    var hay = (ch.title + ' ' + ch.desc + ' ' + ch.why + ' ' + CATEGORY_BY_ID[ch.cat].label).toLowerCase();
+    return q.toLowerCase().split(/\s+/).every(function (w) { return !w || hay.indexOf(w) !== -1; });
+  }
+  function favButton(ch, small) {
+    var saved = !!favoriteOf(extras, ch.id);
+    return el('button', {
+      type: 'button', className: 'fav-btn', 'aria-pressed': String(saved),
+      'aria-label': (saved ? 'Remove from saved: ' : 'Save for later: ') + ch.title,
+      title: saved ? 'Saved' : 'Save for later',
+      onclick: function () { toggleFavorite(ch.id); }
+    }, svgIcon('i-bookmark'));
+  }
   function renderExplore(todayKey) {
     var filter = state.ui.exploreCategory;
+    var savedOnly = extras.ui.discoverSaved;
     var filters = $('explore-filters');
     if (!filters.childElementCount) {
-      var options = [{ id: 'all', label: 'All', icon: 'i-sparkle' }].concat(CATEGORIES);
+      var options = [{ id: 'all', label: 'All', icon: 'i-sparkle' }, { id: 'saved', label: 'Saved', icon: 'i-bookmark' }].concat(CATEGORIES);
       options.forEach(function (opt) {
         filters.appendChild(el('button', {
           type: 'button', className: 'chip', dataset: { category: opt.id }, 'aria-pressed': 'false',
-          onclick: function () { setExploreCategory(opt.id); }
+          onclick: function () { if (opt.id === 'saved') setDiscoverSaved(!extras.ui.discoverSaved); else setExploreCategory(opt.id); }
         }, svgIcon(opt.icon), opt.label));
       });
     }
-    Array.prototype.forEach.call(filters.children, function (btn) { btn.setAttribute('aria-pressed', String(btn.dataset.category === filter)); });
+    Array.prototype.forEach.call(filters.children, function (btn) {
+      var id = btn.dataset.category;
+      btn.setAttribute('aria-pressed', String(id === 'saved' ? savedOnly : (id === filter)));
+    });
+    // Collections filter (only with Saved on)
+    $('saved-tools').hidden = !savedOnly;
+    var colSel = $('collection-filter');
+    colSel.replaceChildren(el('option', { value: 'all', text: 'All saved' }));
+    extras.collections.forEach(function (c) { colSel.appendChild(el('option', { value: c.id, text: c.name })); });
+    colSel.value = extras.ui.discoverCollection;
+    $('manage-collections').hidden = !extras.collections.length;
 
-    var list = $('explore-list');
-    var items = CHALLENGES.filter(function (ch) { return filter === 'all' || ch.cat === filter; });
     var info = resolveToday(state, todayKey);
     var doneToday = !!info.completion;
     var counts = {};
     state.completions.forEach(function (cmp) { if (cmp.challengeId) counts[cmp.challengeId] = (counts[cmp.challengeId] || 0) + 1; });
-
-    var catLabel = filter === 'all' ? 'all categories' : CATEGORY_BY_ID[filter].label;
-    $('explore-count').textContent = items.length + ' ' + plural(items.length, 'challenge', 'challenges') + ' in ' + catLabel + '.' +
-      (doneToday ? ' Today\u2019s step is done, so you can choose a new one tomorrow.' : '');
+    var items = CHALLENGES.filter(function (ch) {
+      if (filter !== 'all' && ch.cat !== filter) return false;
+      if (savedOnly) {
+        var fav = favoriteOf(extras, ch.id);
+        if (!fav) return false;
+        if (extras.ui.discoverCollection !== 'all' && fav.collections.indexOf(extras.ui.discoverCollection) === -1) return false;
+      }
+      return challengeMatches(ch, discoverQuery);
+    });
+    var where = (filter === 'all' ? 'all categories' : CATEGORY_BY_ID[filter].label);
+    $('explore-count').textContent = items.length + ' ' + plural(items.length, 'challenge', 'challenges') + (savedOnly ? ' saved' : '') + ' in ' + where +
+      (discoverQuery ? ' matching \u201c' + discoverQuery + '\u201d' : '') + '.' + (doneToday ? ' Today\u2019s step is done, so you can choose a new one tomorrow.' : '');
     $('explore-empty').hidden = items.length > 0;
-
+    if (!items.length) {
+      if (savedOnly && !extras.favorites.length) { $('explore-empty-title').textContent = 'Nothing saved yet'; $('explore-empty-text').textContent = 'Tap the bookmark on any challenge to save it for later.'; }
+      else { $('explore-empty-title').textContent = 'Nothing found'; $('explore-empty-text').textContent = 'Try a different word, another category, or turn off Saved.'; }
+    }
     var fragment = document.createDocumentFragment();
     items.forEach(function (ch) {
       var isCurrent = info.challenge && info.challenge.id === ch.id;
-      var button;
+      var button = null;
       if (isCurrent) button = el('span', { className: 'cat-badge cat-none', text: doneToday ? 'Completed today' : 'Today\u2019s step' });
-      else if (doneToday) button = null;
-      else button = el('button', {
-        type: 'button', className: 'btn btn-secondary btn-sm',
-        'aria-label': 'Make this today\u2019s step: ' + ch.title,
+      else if (!doneToday) button = el('button', {
+        type: 'button', className: 'btn btn-secondary btn-sm', 'aria-label': 'Make this today\u2019s step: ' + ch.title,
         onclick: function () { chooseForToday(ch.id); }
-      }, 'Make this today\u2019s step');
+      }, 'Make today\u2019s step');
       var timesDone = counts[ch.id] || 0;
-      fragment.appendChild(el('li', { className: 'card ex-item' + (isCurrent ? ' is-current' : '') },
-        el('div', { className: 'ex-top' }, categoryBadge(ch.cat), el('span', { className: 'ex-time' }, svgIcon('i-clock'), formatMinutes(ch))),
+      fragment.appendChild(el('li', { className: 'card ex-item' + (isCurrent ? ' is-current' : ''), dataset: { challengeId: ch.id } },
+        el('div', { className: 'ex-top' }, categoryBadge(ch.cat), el('span', { className: 'ex-actions' }, el('span', { className: 'ex-time' }, svgIcon('i-clock'), formatMinutes(ch)), favButton(ch))),
         el('h2', { text: ch.title }),
         el('p', { className: 'ex-desc', text: ch.desc }),
-        el('p', { className: 'ex-why', text: ch.why }),
         el('div', { className: 'ex-foot' },
           el('span', { className: 'ex-done' }, timesDone ? svgIcon('i-check') : null, timesDone ? 'Done ' + timesDone + ' ' + plural(timesDone, 'time', 'times') : 'Not tried yet'),
-          button)
+          el('span', { className: 'ex-actions' },
+            el('button', { type: 'button', className: 'btn btn-ghost btn-sm', 'aria-label': 'Details: ' + ch.title, onclick: function () { openChallenge(ch.id); } }, 'Details'),
+            button))
       ));
     });
-    list.replaceChildren(fragment);
+    $('explore-list').replaceChildren(fragment);
+  }
+
+  /* ---------- Challenge details dialog ---------- */
+  var dialogChallengeId = null;
+  function relatedChallenges(ch) {
+    var mid = (ch.min + ch.max) / 2;
+    return CHALLENGES.filter(function (x) { return x.cat === ch.cat && x.id !== ch.id; })
+      .map(function (x) { return { ch: x, d: Math.abs((x.min + x.max) / 2 - mid) + (x.id < ch.id ? 0.1 : 0) }; })
+      .sort(function (a, b) { return a.d - b.d || (a.ch.id < b.ch.id ? -1 : 1); })
+      .slice(0, 3).map(function (x) { return x.ch; });
+  }
+  function renderChallengeDialog() {
+    var ch = CHALLENGE_BY_ID[dialogChallengeId];
+    if (!ch) return;
+    var todayKey = Dates.today();
+    var info = resolveToday(state, todayKey);
+    $('cd-cat').replaceChildren(categoryBadge(ch.cat));
+    $('cd-title').textContent = ch.title;
+    $('cd-time').textContent = formatMinutes(ch);
+    var dates = state.completions.filter(function (c) { return c.challengeId === ch.id; }).map(function (c) { return c.date; }).sort();
+    $('cd-done').textContent = dates.length ? 'Done ' + dates.length + ' ' + plural(dates.length, 'time', 'times') + ', last on ' + Dates.format(dates[dates.length - 1], { month: 'long', day: 'numeric', year: 'numeric' }) : 'Not tried yet';
+    $('cd-desc').textContent = ch.desc;
+    $('cd-why').textContent = ch.why;
+    var fav = favoriteOf(extras, ch.id);
+    var actions = $('cd-actions');
+    actions.replaceChildren();
+    var isCurrent = info.challenge && info.challenge.id === ch.id;
+    if (isCurrent) actions.appendChild(el('span', { className: 'cat-badge cat-none', text: info.completion ? 'Completed today' : 'This is today\u2019s step' }));
+    else if (!info.completion) actions.appendChild(el('button', { type: 'button', className: 'btn btn-primary btn-sm', onclick: function () { $('challenge-dialog').close(); chooseForToday(ch.id); } }, svgIcon('i-check'), 'Make this today\u2019s step'));
+    actions.appendChild(el('button', { type: 'button', className: 'btn btn-secondary btn-sm', 'aria-pressed': String(!!fav), onclick: function () { toggleFavorite(ch.id); } },
+      svgIcon('i-bookmark'), fav ? 'Saved' : 'Save for later'));
+    // Collections
+    $('cd-collections').hidden = !fav;
+    var list = $('cd-collection-list');
+    list.replaceChildren();
+    if (fav) {
+      if (!extras.collections.length) list.appendChild(el('p', { className: 'field-help', text: 'No collections yet. Create one below to group saved challenges.' }));
+      extras.collections.forEach(function (c) {
+        var inIt = fav.collections.indexOf(c.id) !== -1;
+        list.appendChild(el('button', { type: 'button', className: 'chip', 'aria-pressed': String(inIt), onclick: function () { toggleInCollection(ch.id, c.id); } },
+          inIt ? svgIcon('i-check') : svgIcon('i-folder'), c.name));
+      });
+    }
+    var rel = $('cd-related');
+    rel.replaceChildren();
+    relatedChallenges(ch).forEach(function (r) {
+      rel.appendChild(el('li', null, el('button', { type: 'button', onclick: function () { dialogChallengeId = r.id; renderChallengeDialog(); $('cd-title').focus(); } },
+        el('span', { text: r.title }), el('small', { text: formatMinutes(r) }))));
+    });
+  }
+  function openChallenge(id) {
+    if (!CHALLENGE_BY_ID[id]) return;
+    dialogChallengeId = id;
+    renderChallengeDialog();
+    var d = $('challenge-dialog');
+    if (!d.open) d.showModal();
+    $('cd-title').focus();
+  }
+
+  /* ---------- Home cards ---------- */
+  function renderHomeExtras(todayKey) {
+    $('whatsnew-card').hidden = !(extras.ui.whatsNew !== '3.0' && (state.completions.length > 0 || state.ui.welcomed) && extras.ui.onboarded !== true);
+    // Goals
+    var active = extras.goals.filter(function (g) { return g.status === 'active'; });
+    var gl = $('home-goals');
+    gl.replaceChildren();
+    $('home-goals-empty').hidden = active.length > 0;
+    active.slice(0, 3).forEach(function (g) {
+      var pr = goalProgress(g, todayKey);
+      var txt = goalProgressText(g, pr);
+      gl.appendChild(el('li', { className: 'mini-item' },
+        el('div', null, el('p', { text: g.title }), el('span', { text: txt.main })),
+        logButton(g, pr, true)));
+    });
+    // Saved
+    var favs = extras.favorites.slice().sort(function (a, b) { return a.addedAt < b.addedAt ? 1 : -1; });
+    var sl = $('home-saved');
+    sl.replaceChildren();
+    $('home-saved-empty').hidden = favs.length > 0;
+    favs.slice(0, 3).forEach(function (f) {
+      var ch = CHALLENGE_BY_ID[f.challengeId];
+      sl.appendChild(el('li', { className: 'mini-item' },
+        el('div', null, el('p', { text: ch.title }), el('span', { text: CATEGORY_BY_ID[ch.cat].label + ' \u00b7 ' + formatMinutes(ch) })),
+        el('button', { type: 'button', className: 'btn btn-ghost btn-sm', onclick: function () { openChallenge(ch.id); } }, 'Open', el('span', { className: 'visually-hidden', text: ': ' + ch.title }))));
+    });
+  }
+
+  /* ---------- Goals ---------- */
+  /* The button keeps the same words and shows its state with aria-pressed, so what a screen
+     reader says always starts with the words on screen. */
+  function logButton(goal, pr, compact) {
+    if (goal.status !== 'active') return null;
+    var counted = pr.stepToday && !pr.loggedToday;
+    return el('button', {
+      type: 'button', className: 'btn btn-secondary btn-sm', 'aria-pressed': String(pr.loggedToday || counted),
+      disabled: counted ? true : null,
+      title: counted ? 'Today\u2019s step in this category already counts.' : null,
+      onclick: function () { toggleGoalLog(goal.id); }
+    }, svgIcon('i-check'), counted ? 'Counted today' : (compact ? 'Log today' : 'Log today'),
+      el('span', { className: 'visually-hidden', text: ' for ' + goal.title }));
+  }
+  function goalCard(g, todayKey) {
+    var pr = goalProgress(g, todayKey);
+    var txt = goalProgressText(g, pr);
+    var pct = g.cadence === 'none' ? null : Math.min(100, Math.round(pr.inPeriod / g.target * 100));
+    var tag = g.status === 'paused' ? 'Paused' : g.status === 'completed' ? 'Completed ' + Dates.format(Dates.fromDate(new Date(g.completedAt || Date.now())), { month: 'short', day: 'numeric' }) : null;
+    var actions;
+    if (g.status === 'active') actions = [
+      logButton(g, pr, false),
+      el('button', { type: 'button', className: 'btn btn-ghost btn-sm', onclick: function () { openGoalDialog(g.id); }, 'aria-label': 'Edit goal: ' + g.title }, svgIcon('i-pencil', 'icon-sm'), 'Edit'),
+      el('button', { type: 'button', className: 'btn btn-ghost btn-sm', onclick: function () { setGoalStatus(g.id, 'paused'); }, 'aria-label': 'Pause goal: ' + g.title }, svgIcon('i-pause', 'icon-sm'), 'Pause'),
+      el('button', { type: 'button', className: 'btn btn-ghost btn-sm', onclick: function () { setGoalStatus(g.id, 'completed'); }, 'aria-label': 'Mark goal complete: ' + g.title }, svgIcon('i-flag', 'icon-sm'), 'Complete')
+    ];
+    else actions = [
+      el('button', { type: 'button', className: 'btn btn-secondary btn-sm', onclick: function () { setGoalStatus(g.id, 'active'); }, 'aria-label': (g.status === 'paused' ? 'Resume goal: ' : 'Reopen goal: ') + g.title }, svgIcon('i-play', 'icon-sm'), g.status === 'paused' ? 'Resume' : 'Reopen'),
+      el('button', { type: 'button', className: 'btn btn-ghost btn-sm', onclick: function () { openGoalDialog(g.id); }, 'aria-label': 'Edit goal: ' + g.title }, svgIcon('i-pencil', 'icon-sm'), 'Edit')
+    ];
+    return el('li', { className: 'card goal-card' + (g.status === 'paused' ? ' is-paused' : g.status === 'completed' ? ' is-done' : ''), dataset: { goalId: g.id } },
+      el('div', { className: 'ex-top' }, g.category ? categoryBadge(g.category) : el('span', { className: 'cat-badge cat-none', text: 'Any area' }), tag ? el('span', { className: 'status-tag', text: tag }) : null),
+      el('h3', { text: g.title }),
+      g.why ? el('p', { className: 'goal-why', text: g.why }) : null,
+      el('p', { className: 'goal-progress' }, txt.main, el('small', { text: txt.sub })),
+      pct === null ? null : el('div', { className: 'progress-track', role: 'img', 'aria-label': txt.main }, el('div', { className: 'progress-fill', style: 'width:' + pct + '%' })),
+      el('div', { className: 'goal-actions' }, actions));
+  }
+  function renderGoals() {
+    var todayKey = Dates.today();
+    var byStatus = { active: [], paused: [], completed: [] };
+    extras.goals.forEach(function (g) { byStatus[g.status].push(g); });
+    byStatus.active.sort(function (a, b) { return a.createdAt < b.createdAt ? -1 : 1; });
+    byStatus.completed.sort(function (a, b) { return (a.completedAt || '') < (b.completedAt || '') ? 1 : -1; });
+    $('goals-empty').hidden = extras.goals.length > 0;
+    $('goals-active-heading').hidden = !byStatus.active.length;
+    $('goals-active').replaceChildren.apply($('goals-active'), byStatus.active.map(function (g) { return goalCard(g, todayKey); }));
+    $('goals-other-wrap').hidden = !(byStatus.paused.length || byStatus.completed.length);
+    $('goals-paused-heading').hidden = !byStatus.paused.length;
+    $('goals-paused').replaceChildren.apply($('goals-paused'), byStatus.paused.map(function (g) { return goalCard(g, todayKey); }));
+    $('goals-done-heading').hidden = !byStatus.completed.length;
+    $('goals-done').replaceChildren.apply($('goals-done'), byStatus.completed.map(function (g) { return goalCard(g, todayKey); }));
+    if (extras.goals.length && !byStatus.active.length) { $('goals-active-heading').hidden = false; $('goals-active').replaceChildren(el('li', { className: 'card card-pad goal-card' }, el('p', { className: 'card-sub', text: 'No active goals right now. Resume one below, or start a new one whenever you like.' }))); }
   }
 
   function renderProgress(todayKey, stats) {
@@ -1819,26 +2785,46 @@ dialog::backdrop { background: rgba(10, 18, 14, .45); }
     $('week-sub').textContent = stats.last7 + ' of the last 7 days completed, including today.';
 
     renderCalendar(todayKey, stats);
+    renderDayPanel(todayKey);
+    renderCatBars();
     renderHistory();
   }
 
+  function renderCatBars() {
+    var counts = {}, max = 0, total = 0;
+    state.completions.forEach(function (cmp) { var ch = CHALLENGE_BY_ID[cmp.challengeId]; if (ch) { counts[ch.cat] = (counts[ch.cat] || 0) + 1; total++; } });
+    CATEGORIES.forEach(function (c) { max = Math.max(max, counts[c.id] || 0); });
+    $('cats-sub').textContent = total ? 'All the steps you\u2019ve completed, by category.' : 'Your completed steps will show here by category.';
+    var list = $('cat-bars');
+    list.replaceChildren();
+    CATEGORIES.forEach(function (c) {
+      var n = counts[c.id] || 0;
+      list.appendChild(el('li', null,
+        el('span', { text: c.label }),
+        el('span', { className: 'track', role: 'img', 'aria-label': c.label + ': ' + n + ' ' + plural(n, 'step', 'steps') }, el('span', { className: 'fill', style: 'display:block;width:' + (max ? Math.round(n / max * 100) : 0) + '%' })),
+        el('b', { text: String(n), 'aria-hidden': 'true' })));
+    });
+  }
+
+  var selectedDay = null;
   function renderCalendar(todayKey, stats) {
     var today = Dates.parse(todayKey);
     if (!calendarMonth) calendarMonth = { y: today.y, m: today.m };
-    // Never show a month after the current one
     if (calendarMonth.y > today.y || (calendarMonth.y === today.y && calendarMonth.m > today.m)) calendarMonth = { y: today.y, m: today.m };
+    if (!selectedDay) selectedDay = todayKey;
     var y = calendarMonth.y, m = calendarMonth.m;
     var firstKey = y + '-' + Dates.pad(m) + '-01';
     $('month-label').textContent = Dates.format(firstKey, { month: 'long', year: 'numeric' });
-
     var head = $('calendar-head');
     if (!head.childElementCount) {
-      // 2024-01-01 was a Monday; build localised weekday names from it.
       for (var w = 0; w < 7; w++) {
         var wk = Dates.addDays('2024-01-01', w);
         head.appendChild(el('th', { scope: 'col', abbr: Dates.format(wk, { weekday: 'long' }), text: Dates.format(wk, { weekday: 'narrow' }) }));
       }
     }
+    var notesByDate = {}, logsByDate = {};
+    state.notes.forEach(function (n) { notesByDate[n.date] = true; });
+    extras.goalLogs.forEach(function (l) { logsByDate[l.date] = true; });
     var body = $('calendar-body');
     body.replaceChildren();
     var offset = Dates.weekdayIndexMon0(firstKey);
@@ -1853,19 +2839,68 @@ dialog::backdrop { background: rgba(10, 18, 14, .45); }
       var isDone = !!stats.set[n];
       if (isDone) count++;
       var cls = 'cal-day' + (isDone ? ' is-done' : '') + (n === todayN ? ' is-today' : '') + (n > todayN ? ' is-future' : '');
-      var label = Dates.format(key, { weekday: 'long', month: 'long', day: 'numeric' }) + (isDone ? ', completed' : '') + (n === todayN ? ', today' : '');
-      row.appendChild(el('td', null, el('div', { className: cls, 'aria-label': label, role: 'img' }, String(d))));
+      var parts = [];
+      if (isDone) parts.push('step completed');
+      if (notesByDate[key]) parts.push('reflection saved');
+      if (logsByDate[key]) parts.push('goal logged');
+      var label = Dates.format(key, { weekday: 'long', month: 'long', day: 'numeric' }) + (n === todayN ? ', today' : '') + (parts.length ? ', ' + parts.join(', ') : '');
+      var marks = (notesByDate[key] || logsByDate[key]) ? el('span', { className: 'mk', 'aria-hidden': 'true' }, notesByDate[key] ? el('i', { className: 'm-note' }) : null, logsByDate[key] ? el('i', { className: 'm-goal' }) : null) : null;
+      row.appendChild(el('td', null, el('button', {
+        type: 'button', className: cls, 'aria-label': label, 'aria-pressed': String(key === selectedDay), dataset: { date: key },
+        onclick: (function (k) { return function () { selectDay(k); }; })(key)
+      }, el('span', { 'aria-hidden': 'true', text: String(d) }), marks)));
       if ((offset + d) % 7 === 0) { body.appendChild(row); row = el('tr'); }
     }
     if (row.childElementCount) { while (row.childElementCount < 7) row.appendChild(el('td')); body.appendChild(row); }
-
     var isCurrentMonth = y === today.y && m === today.m;
     var daysCounted = isCurrentMonth ? today.d : total;
     $('month-summary').textContent = count + ' ' + plural(count, 'day', 'days') + ' completed in ' + Dates.format(firstKey, { month: 'long' }) + (isCurrentMonth ? ' so far (' + daysCounted + ' ' + plural(daysCounted, 'day', 'days') + ' have passed).' : '.');
     $('month-next').disabled = isCurrentMonth;
-    // Allow browsing back to the month of the first completion (or this month).
-    var earliest = state.completions.length ? Dates.parse(state.completions[0].date) : today;
+    var earliest = today;
+    var firstDates = state.completions.map(function (c) { return c.date; }).concat(extras.goalLogs.map(function (l) { return l.date; })).sort();
+    if (firstDates.length) earliest = Dates.parse(firstDates[0]);
     $('month-prev').disabled = (y < earliest.y) || (y === earliest.y && m <= earliest.m);
+  }
+  function selectDay(key) {
+    selectedDay = key;
+    Array.prototype.forEach.call(document.querySelectorAll('#calendar-body .cal-day'), function (btn) { btn.setAttribute('aria-pressed', String(btn.dataset.date === key)); });
+    renderDayPanel(Dates.today());
+  }
+  function renderDayPanel(todayKey) {
+    var key = selectedDay || todayKey;
+    var isToday = key === todayKey, isFuture = key > todayKey;
+    $('day-heading').textContent = (isToday ? 'Today, ' : '') + Dates.format(key, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+    var items = [];
+    var item = function (icon, nodes, muted) { return el('li', { className: muted ? 'muted' : null }, svgIcon(icon), el('span', null, nodes)); };
+    var cmp = completionOn(state, key);
+    if (cmp) {
+      var ch = CHALLENGE_BY_ID[cmp.challengeId];
+      items.push(item('i-check', ch ? ['Completed: ', el('strong', { text: ch.title }), ' (' + CATEGORY_BY_ID[ch.cat].label + ')'] : 'Completed a step (earlier version of OneStep).'));
+      var note = noteForCompletion(state, cmp.id);
+      if (note) items.push(item('i-journal', ['Reflection saved. ', el('a', { href: '#journal', text: 'Open your journal' })]));
+    } else if (isToday) {
+      items.push(item('i-sun', ['Today\u2019s step is ready when you are. ', el('a', { href: '#today', text: 'Go to Home' })]));
+    } else if (!isFuture) {
+      items.push(item('i-calendar', 'No step that day.', true));
+    }
+    state.notes.forEach(function (n) { if (n.date === key && (!cmp || n.completionId !== cmp.id)) items.push(item('i-journal', ['Reflection saved. ', el('a', { href: '#journal', text: 'Open your journal' })])); });
+    var goalById = {};
+    extras.goals.forEach(function (g) { goalById[g.id] = g; });
+    extras.goalLogs.forEach(function (l) { if (l.date === key && goalById[l.goalId]) items.push(item('i-target', ['Worked on goal: ', el('strong', { text: goalById[l.goalId].title })])); });
+    extras.goals.forEach(function (g) {
+      if (g.createdAt && Dates.fromDate(new Date(g.createdAt)) === key) items.push(item('i-flag', ['Started goal: ', el('strong', { text: g.title })]));
+      if (g.status === 'completed' && g.completedAt && Dates.fromDate(new Date(g.completedAt)) === key) items.push(item('i-flag', ['Completed goal: ', el('strong', { text: g.title })]));
+    });
+    if (key >= todayKey) {
+      if (extras.reminders.daily) items.push(item('i-bell', 'Daily step reminder at ' + formatTime(extras.reminders.daily.time) + ' in your calendar app.'));
+      if (extras.reminders.reflection) items.push(item('i-bell', 'Reflection reminder at ' + formatTime(extras.reminders.reflection.time) + ' in your calendar app.'));
+    }
+    if (!items.length) items.push(item('i-calendar', isFuture ? 'Nothing planned yet.' : 'Nothing recorded that day.', true));
+    $('day-items').replaceChildren.apply($('day-items'), items);
+  }
+
+  function renderHelp() {
+    $('help-version').textContent = 'OneStep version ' + APP_VERSION + '. Everything in this app runs on your device.';
   }
 
   function renderHistory() {
@@ -1966,11 +3001,18 @@ dialog::backdrop { background: rgba(10, 18, 14, .45); }
       : selected.length + ' of 6 categories selected (' + pool.list.length + ' challenges). If today\u2019s step isn\u2019t done yet, it updates to match.';
 
     Array.prototype.forEach.call(document.querySelectorAll('input[name="theme"]'), function (r) { r.checked = r.value === state.settings.theme; });
+    Array.prototype.forEach.call(document.querySelectorAll('input[name="textsize"]'), function (r) { r.checked = r.value === extras.prefs.textSize; });
+    var remParts = [];
+    if (extras.reminders.daily) remParts.push('daily step reminder at ' + formatTime(extras.reminders.daily.time));
+    if (extras.reminders.reflection) remParts.push('reflection reminder at ' + formatTime(extras.reminders.reflection.time));
+    $('reminder-status').textContent = remParts.length ? 'Last added to your calendar: ' + remParts.join(' and ') + '. If you deleted it in your calendar app, it won\u2019t appear any more.' : '';
+    if (extras.reminders.daily && document.activeElement !== $('rem-daily-time')) $('rem-daily-time').value = extras.reminders.daily.time;
+    if (extras.reminders.reflection && document.activeElement !== $('rem-reflect-time')) $('rem-reflect-time').value = extras.reminders.reflection.time;
 
     var bytes = 0;
     if (Storage.available) { var raw = Storage.get(STORAGE_KEY); bytes = raw ? raw.length : 0; }
     $('storage-meta').textContent = Storage.available
-      ? 'Currently stored: ' + state.completions.length + ' ' + plural(state.completions.length, 'completion', 'completions') + ', ' + state.notes.length + ' ' + plural(state.notes.length, 'reflection', 'reflections') + ' (about ' + Math.max(1, Math.round(bytes / 1024)) + ' KB). OneStep version ' + APP_VERSION + '.'
+      ? 'Currently stored: ' + state.completions.length + ' ' + plural(state.completions.length, 'completion', 'completions') + ', ' + state.notes.length + ' ' + plural(state.notes.length, 'reflection', 'reflections') + ', ' + extras.goals.length + ' ' + plural(extras.goals.length, 'goal', 'goals') + ', ' + extras.favorites.length + ' saved ' + plural(extras.favorites.length, 'challenge', 'challenges') + ' (about ' + Math.max(1, Math.round((bytes + (Storage.get(EXTRA_KEY) || '').length) / 1024)) + ' KB). OneStep version ' + APP_VERSION + '.'
       : 'Browser storage is unavailable, so nothing can be saved in this session. OneStep version ' + APP_VERSION + '.';
   }
 
@@ -2137,6 +3179,254 @@ dialog::backdrop { background: rgba(10, 18, 14, .45); }
     });
   }
 
+  /* ---------- Saved challenges and collections ---------- */
+  function toggleFavorite(challengeId) {
+    if (!CHALLENGE_BY_ID[challengeId]) return;
+    var nowSaved = false;
+    updateExtras(function (ex) {
+      var existing = favoriteOf(ex, challengeId);
+      if (existing) ex.favorites = ex.favorites.filter(function (f) { return f.challengeId !== challengeId; });
+      else { ex.favorites.push({ challengeId: challengeId, addedAt: new Date().toISOString(), collections: [] }); nowSaved = true; }
+    });
+    toast(nowSaved ? 'Saved for later.' : 'Removed from saved.', nowSaved ? 'success' : undefined);
+  }
+  function toggleInCollection(challengeId, collectionId) {
+    updateExtras(function (ex) {
+      var fav = favoriteOf(ex, challengeId);
+      if (!fav || !ex.collections.some(function (c) { return c.id === collectionId; })) return false;
+      var i = fav.collections.indexOf(collectionId);
+      if (i === -1) fav.collections.push(collectionId); else fav.collections.splice(i, 1);
+    });
+  }
+  function addCollection(name, addChallengeId) {
+    name = cleanLine(name, COLLECTION_NAME_MAX);
+    if (!name) { toast('Give the collection a name first.', 'error'); return false; }
+    var problem = null, newId = uid('col');
+    updateExtras(function (ex) {
+      if (ex.collections.length >= MAX_COLLECTIONS) { problem = 'You can have up to ' + MAX_COLLECTIONS + ' collections.'; return false; }
+      if (ex.collections.some(function (c) { return c.name.toLowerCase() === name.toLowerCase(); })) { problem = 'You already have a collection with that name.'; return false; }
+      ex.collections.push({ id: newId, name: name, createdAt: new Date().toISOString() });
+      var fav = addChallengeId && favoriteOf(ex, addChallengeId);
+      if (fav) fav.collections.push(newId);
+    });
+    if (problem) { toast(problem, 'error'); return false; }
+    toast('Collection \u201c' + name + '\u201d created.', 'success');
+    return true;
+  }
+  function renderCollectionsDialog() {
+    var list = $('col-list');
+    list.replaceChildren();
+    if (!extras.collections.length) { list.appendChild(el('li', null, el('p', { className: 'field-help', text: 'No collections yet.' }))); return; }
+    extras.collections.forEach(function (c) {
+      var input = el('input', { type: 'text', maxlength: COLLECTION_NAME_MAX, 'aria-label': 'Name of collection ' + c.name });
+      input.value = c.name;
+      list.appendChild(el('li', null, input,
+        el('button', { type: 'button', className: 'btn btn-secondary btn-sm', onclick: function () { renameCollection(c.id, input.value); } }, 'Rename'),
+        el('button', { type: 'button', className: 'btn btn-ghost btn-sm btn-text-danger', 'aria-label': 'Delete collection ' + c.name, onclick: function () { deleteCollection(c.id); } }, svgIcon('i-trash', 'icon-sm'), 'Delete')));
+    });
+  }
+  function renameCollection(id, name) {
+    name = cleanLine(name, COLLECTION_NAME_MAX);
+    if (!name) { toast('A collection needs a name.', 'error'); return; }
+    updateExtras(function (ex) { var c = ex.collections.filter(function (x) { return x.id === id; })[0]; if (!c || c.name === name) return false; c.name = name; });
+    renderCollectionsDialog();
+    toast('Collection renamed.', 'success');
+  }
+  function deleteCollection(id) {
+    updateExtras(function (ex) {
+      ex.collections = ex.collections.filter(function (c) { return c.id !== id; });
+      ex.favorites.forEach(function (f) { f.collections = f.collections.filter(function (x) { return x !== id; }); });
+      if (ex.ui.discoverCollection === id) ex.ui.discoverCollection = 'all';
+    });
+    renderCollectionsDialog();
+    toast('Collection deleted. Its challenges are still saved.');
+    var first = document.querySelector('#col-list input, #col-close');
+    if (first) first.focus();
+  }
+  function setDiscoverSaved(on) { updateExtras(function (ex) { if (ex.ui.discoverSaved === on) return false; ex.ui.discoverSaved = on; }); }
+
+  /* ---------- Goals ---------- */
+  var editingGoalId = null;
+  function syncGoalForm() {
+    var cadence = document.querySelector('input[name="goal-cadence"]:checked').value;
+    var target = $('goal-target');
+    $('goal-target-wrap').hidden = cadence === 'none';
+    target.max = cadence === 'weekly' ? 7 : 31;
+    $('goal-target-label').textContent = cadence === 'weekly' ? 'Days per week' : 'Days per month';
+    if (+target.value > +target.max) target.value = target.max;
+    var hasCat = !!$('goal-category').value;
+    $('goal-steps-wrap').hidden = !hasCat;
+  }
+  function openGoalDialog(goalId) {
+    var g = goalId ? extras.goals.filter(function (x) { return x.id === goalId; })[0] : null;
+    editingGoalId = g ? g.id : null;
+    $('goal-dialog-title').textContent = g ? 'Edit goal' : 'New goal';
+    var sel = $('goal-category');
+    if (!sel.childElementCount) {
+      sel.appendChild(el('option', { value: '', text: 'Any area' }));
+      CATEGORIES.forEach(function (c) { sel.appendChild(el('option', { value: c.id, text: c.label })); });
+    }
+    $('goal-title').value = g ? g.title : '';
+    sel.value = g && g.category ? g.category : '';
+    Array.prototype.forEach.call(document.querySelectorAll('input[name="goal-cadence"]'), function (r) { r.checked = r.value === (g ? g.cadence : 'weekly'); });
+    $('goal-target').value = g && g.target ? g.target : 3;
+    $('goal-steps').checked = g ? g.countSteps : false;
+    $('goal-why').value = g ? g.why : '';
+    $('goal-title-error').hidden = true;
+    $('goal-title').removeAttribute('aria-invalid');
+    $('goal-delete').hidden = !g;
+    syncGoalForm();
+    $('goal-dialog').showModal();
+    $('goal-title').focus();
+  }
+  function saveGoal(e) {
+    e.preventDefault();
+    var title = cleanLine($('goal-title').value, GOAL_TITLE_MAX);
+    if (!title) {
+      $('goal-title-error').hidden = false;
+      $('goal-title').setAttribute('aria-invalid', 'true');
+      $('goal-title').focus();
+      return;
+    }
+    var cadence = document.querySelector('input[name="goal-cadence"]:checked').value;
+    var maxT = cadence === 'weekly' ? 7 : 31;
+    var target = cadence === 'none' ? null : Math.min(maxT, Math.max(1, Math.round(+$('goal-target').value) || 1));
+    var category = CATEGORY_BY_ID[$('goal-category').value] ? $('goal-category').value : null;
+    var fields = { title: title, why: cleanLine($('goal-why').value, GOAL_WHY_MAX), category: category, cadence: cadence, target: target, countSteps: !!category && $('goal-steps').checked };
+    var id = editingGoalId, problem = null, missing = false;
+    updateExtras(function (ex) {
+      var now = new Date().toISOString();
+      if (id) {
+        var g = ex.goals.filter(function (x) { return x.id === id; })[0];
+        if (!g) { missing = true; return false; }
+        Object.keys(fields).forEach(function (k) { g[k] = fields[k]; });
+        g.updatedAt = now;
+      } else {
+        if (ex.goals.length >= MAX_GOALS) { problem = 'You can keep up to ' + MAX_GOALS + ' goals. Delete an old one to add another.'; return false; }
+        var goal = { id: uid('goal'), status: 'active', createdAt: now, updatedAt: null, pausedAt: null, completedAt: null };
+        Object.keys(fields).forEach(function (k) { goal[k] = fields[k]; });
+        ex.goals.push(goal);
+      }
+    });
+    if (problem) { toast(problem, 'error'); return; }
+    $('goal-dialog').close();
+    if (missing) { toast('That goal was deleted in another tab.', 'error'); return; }
+    toast(id ? 'Goal updated.' : 'Goal added. Small and steady is perfect.', 'success');
+  }
+  function deleteGoal() {
+    var id = editingGoalId;
+    if (!id) return;
+    $('goal-dialog').close();
+    confirmDialog({ title: 'Delete this goal?', text: 'This removes the goal and the days you logged for it from this browser. Your daily steps and journal are not affected.', confirmLabel: 'Delete goal' }).then(function (ok) {
+      if (!ok) return;
+      updateExtras(function (ex) {
+        ex.goals = ex.goals.filter(function (g) { return g.id !== id; });
+        ex.goalLogs = ex.goalLogs.filter(function (l) { return l.goalId !== id; });
+      });
+      toast('Goal deleted.');
+      var target = document.querySelector('#view-goals .goal-card button') || $('new-goal');
+      target.focus();
+    });
+  }
+  function setGoalStatus(id, status) {
+    var title = '';
+    updateExtras(function (ex) {
+      var g = ex.goals.filter(function (x) { return x.id === id; })[0];
+      if (!g || g.status === status) return false;
+      title = g.title;
+      g.status = status;
+      var now = new Date().toISOString();
+      g.updatedAt = now;
+      if (status === 'paused') g.pausedAt = now;
+      if (status === 'completed') g.completedAt = now;
+      if (status === 'active') { g.pausedAt = null; g.completedAt = null; }
+    });
+    if (!title) return;
+    toast(status === 'paused' ? 'Goal paused. Resume it whenever you like.' : status === 'completed' ? 'Goal completed. Well done.' : 'Goal is active again.', 'success');
+    var card = document.querySelector('[data-goal-id="' + (window.CSS && CSS.escape ? CSS.escape(id) : id) + '"] button');
+    if (card) card.focus(); else $('goals-heading').focus();
+  }
+  function toggleGoalLog(id) {
+    var todayKey = Dates.today(), added = false;
+    updateExtras(function (ex) {
+      if (!ex.goals.some(function (g) { return g.id === id && g.status === 'active'; })) return false;
+      var before = ex.goalLogs.length;
+      ex.goalLogs = ex.goalLogs.filter(function (l) { return !(l.goalId === id && l.date === todayKey); });
+      if (ex.goalLogs.length === before) { ex.goalLogs.push({ id: uid('log'), goalId: id, date: todayKey }); added = true; }
+    });
+    toast(added ? 'Logged for today.' : 'Today\u2019s log removed.', added ? 'success' : undefined);
+    var btn = document.querySelector('[data-goal-id="' + (window.CSS && CSS.escape ? CSS.escape(id) : id) + '"] button');
+    if (btn && currentView === 'goals') btn.focus();
+  }
+
+  /* ---------- Reminders (calendar files) ---------- */
+  function addReminder(kind, inputId, statusId) {
+    var time = $(inputId).value;
+    if (!validTime(time)) { toast('Choose a time first.', 'error'); $(inputId).focus(); return; }
+    downloadFile('reminder-' + kind, kind === 'daily' ? 'onestep-daily-reminder.ics' : 'onestep-reflection-reminder.ics', reminderIcs(kind, time), 'text/calendar');
+    updateExtras(function (ex) { ex.reminders[kind] = { time: time, addedAt: new Date().toISOString() }; });
+    var msg = 'Calendar file ready. Open it and choose Add in your calendar app to finish.';
+    if (statusId) $(statusId).textContent = msg;
+    toast(msg, 'success');
+  }
+
+  /* ---------- Onboarding ---------- */
+  var obStep = 1;
+  function showOnboardingStep(n) {
+    obStep = n;
+    Array.prototype.forEach.call(document.querySelectorAll('#onboarding .ob-step'), function (s) { s.hidden = +s.dataset.step !== n; });
+    $('ob-progress').textContent = 'Step ' + n + ' of 3';
+    $('ob-back').hidden = n === 1;
+    $('ob-next').textContent = n === 1 ? 'Get started' : n === 3 ? 'Finish' : 'Next';
+    var h = document.querySelector('#onboarding .ob-step[data-step="' + n + '"] h2');
+    if (h) h.focus();
+  }
+  function openOnboarding() {
+    var wrap = $('ob-categories');
+    if (!wrap.childElementCount) {
+      CATEGORIES.forEach(function (cat) {
+        wrap.appendChild(el('label', { className: 'check-tile' }, el('input', { type: 'checkbox', name: 'ob-category', value: cat.id }),
+          el('span', { className: 'tile-icon cat-' + cat.id, 'aria-hidden': 'true' }, svgIcon(cat.icon)), el('span', { text: cat.label })));
+      });
+    }
+    var selected = state.settings.categories;
+    Array.prototype.forEach.call(wrap.querySelectorAll('input'), function (i) { i.checked = !selected.length || selected.indexOf(i.value) !== -1; });
+    $('ob-reminder-status').textContent = '';
+    var d = $('onboarding');
+    if (!d.open) d.showModal();
+    showOnboardingStep(1);
+  }
+  function finishOnboarding(saveChoices) {
+    if (saveChoices) {
+      var checked = Array.prototype.filter.call(document.querySelectorAll('input[name="ob-category"]'), function (i) { return i.checked; }).map(function (i) { return i.value; });
+      if (checked.length) update(function (st) { st.settings.categories = checked.length === CATEGORIES.length ? [] : checked; st.ui.welcomed = true; });
+    } else {
+      update(function (st) { if (st.ui.welcomed) return false; st.ui.welcomed = true; });
+    }
+    updateExtras(function (ex) { ex.ui.onboarded = true; ex.ui.whatsNew = '3.0'; });
+    if ($('onboarding').open) $('onboarding').close();
+    if (currentView === 'today') $('challenge-title').setAttribute('tabindex', '-1');
+    var t = $(currentView === 'today' ? 'challenge-title' : currentView + '-heading');
+    if (t) t.focus();
+  }
+  function onboardingNext() {
+    if (obStep === 2) {
+      var any = document.querySelectorAll('input[name="ob-category"]:checked').length;
+      if (!any) { toast('Choose at least one category, or tap Skip.', 'error'); return; }
+    }
+    if (obStep < 3) showOnboardingStep(obStep + 1);
+    else finishOnboarding(true);
+  }
+
+  /* ---------- Header menu ---------- */
+  function setMenu(open) {
+    var btn = $('menu-btn'), menu = $('app-menu');
+    btn.setAttribute('aria-expanded', String(open));
+    menu.hidden = !open;
+    $('menu-install').parentNode.hidden = App.standalone();
+    if (open) { var first = menu.querySelector('a'); if (first) first.focus(); }
+  }
+
   function setExploreCategory(catId) {
     if (catId !== 'all' && !CATEGORY_BY_ID[catId]) catId = 'all';
     update(function (st) { if (st.ui.exploreCategory === catId) return false; st.ui.exploreCategory = catId; });
@@ -2168,16 +3458,12 @@ dialog::backdrop { background: rgba(10, 18, 14, .45); }
     $('meta-theme-color').setAttribute('content', dark ? '#0f1412' : '#f6f7f2');
   }
 
+  /* Backup format 3: "data" is the same record older versions use (so 2.x can still import the
+     steps, streaks and journal from a 3.0 backup); "extras" holds goals, saved challenges and reminders. */
   function exportBackup() {
-    var data = JSON.stringify({ type: 'onestep-backup', exportedAt: new Date().toISOString(), data: state }, null, 2);
-    var blob = new Blob([data], { type: 'application/json' });
-    var url = URL.createObjectURL(blob);
-    var a = el('a', { href: url, download: 'onestep-backup-' + Dates.today() + '.json' });
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
-    toast('Backup file downloaded.', 'success');
+    var data = JSON.stringify({ type: 'onestep-backup', format: 3, app: APP_VERSION, exportedAt: new Date().toISOString(), data: state, extras: extras }, null, 2);
+    downloadFile('backup', 'onestep-backup-' + Dates.today() + '.json', data, 'application/json');
+    toast('Backup ready. If your browser asks, choose Download.', 'success');
   }
 
   function importBackup(file) {
@@ -2191,9 +3477,14 @@ dialog::backdrop { background: rgba(10, 18, 14, .45); }
       var payload = isObject(parsed) && parsed.type === 'onestep-backup' ? parsed.data : parsed;
       if (!isObject(payload) || !Array.isArray(payload.completions)) { toast('That file isn\u2019t a valid OneStep backup.', 'error'); return; }
       var result = validateState(payload);
+      var hasExtras = isObject(parsed) && parsed.type === 'onestep-backup' && parsed.extras !== undefined;
+      var exResult = hasExtras ? validateExtras(parsed.extras) : null;
+      var text = 'The backup contains ' + result.state.completions.length + ' completed ' + plural(result.state.completions.length, 'step', 'steps') + ' and ' + result.state.notes.length + ' ' + plural(result.state.notes.length, 'reflection', 'reflections');
+      if (exResult) text += ', ' + exResult.extras.goals.length + ' ' + plural(exResult.extras.goals.length, 'goal', 'goals') + ' and ' + exResult.extras.favorites.length + ' saved ' + plural(exResult.extras.favorites.length, 'challenge', 'challenges') + '. Importing it replaces everything currently stored in this browser.';
+      else text += '. Importing it replaces your steps, streaks, journal and settings in this browser. It\u2019s from an earlier version, so your goals and saved challenges here are kept.';
       confirmDialog({
         title: 'Replace your current progress?',
-        text: 'The backup contains ' + result.state.completions.length + ' completed ' + plural(result.state.completions.length, 'step', 'steps') + ' and ' + result.state.notes.length + ' ' + plural(result.state.notes.length, 'reflection', 'reflections') + '. Importing it replaces everything currently stored in this browser.',
+        text: text,
         confirmLabel: 'Import backup'
       }).then(function (ok) {
         if (!ok) return;
@@ -2202,8 +3493,13 @@ dialog::backdrop { background: rgba(10, 18, 14, .45); }
           Object.keys(st).forEach(function (k) { delete st[k]; });
           Object.keys(next).forEach(function (k) { st[k] = next[k]; });
         });
-        calendarMonth = null; historyLimit = HISTORY_PAGE;
-        toast('Backup imported.' + (result.issues.length ? ' Some damaged entries were skipped.' : ''), 'success');
+        if (exResult) updateExtras(function (ex) {
+          var next = exResult.extras;
+          Object.keys(ex).forEach(function (k) { delete ex[k]; });
+          Object.keys(next).forEach(function (k) { ex[k] = next[k]; });
+        });
+        calendarMonth = null; historyLimit = HISTORY_PAGE; selectedDay = null;
+        toast('Backup imported.' + (result.issues.length || (exResult && exResult.issues.length) ? ' Some damaged entries were skipped.' : ''), 'success');
       });
     });
     reader.readAsText(file);
@@ -2217,11 +3513,13 @@ dialog::backdrop { background: rgba(10, 18, 14, .45); }
     }).then(function (ok) {
       if (!ok) return;
       Storage.keys().forEach(function (k) { if (k.indexOf('onestep') === 0) Storage.remove(k); });
-      memoryState = null;
+      memoryState = null; memoryExtras = null;
       var fresh = defaultState();
       if (Storage.available) Storage.set(STORAGE_KEY, JSON.stringify(fresh));
       else memoryState = deepCopy(fresh);
       state = fresh;
+      extras = defaultExtras();
+      selectedDay = null;
       loadNotices = [];
       reflectionDirty = false; editingNoteId = null; editingDraft = '';
       calendarMonth = null; historyLimit = HISTORY_PAGE; journalLimit = JOURNAL_PAGE;
@@ -2279,18 +3577,41 @@ dialog::backdrop { background: rgba(10, 18, 14, .45); }
   /* ==========================================================================
      13. Navigation
      ========================================================================== */
-  function viewFromHash() {
-    var name = (location.hash || '').replace(/^#\/?/, '');
-    return VIEWS.indexOf(name) !== -1 ? name : 'today';
+  /* "#calendar-streaks" opens Calendar at the streaks explainer; "#explore" still opens Discover. */
+  function parseHash() {
+    var raw = (location.hash || '').replace(/^#\/?/, '');
+    var name = VIEW_ALIASES[raw] || raw, sub = '';
+    if (VIEWS.indexOf(name) === -1) {
+      var i = raw.indexOf('-');
+      var base = i > 0 ? raw.slice(0, i) : '';
+      base = VIEW_ALIASES[base] || base;
+      if (VIEWS.indexOf(base) !== -1) { name = base; sub = raw.slice(i + 1); }
+    }
+    return { known: raw === '' || VIEWS.indexOf(name) !== -1, view: VIEWS.indexOf(name) !== -1 ? name : 'today', sub: sub };
+  }
+  function viewFromHash() { return parseHash().view; }
+  function handleSub(sub) {
+    if (!sub) return;
+    if (sub === 'streaks') {
+      var ex = $('streak-explainer'); ex.open = true;
+      ex.scrollIntoView({ block: 'start' }); ex.querySelector('summary').focus({ preventScroll: true });
+    } else if (sub === 'saved') {
+      setDiscoverSaved(true);
+    } else if (sub === 'install') {
+      var h = $('install-heading'); h.setAttribute('tabindex', '-1');
+      $('settings-install').scrollIntoView({ block: 'start' }); h.focus({ preventScroll: true });
+    }
   }
   function showView(name, moveFocus) {
     currentView = name;
     if (staleViews[name]) renderView(name);
     VIEWS.forEach(function (v) { $('view-' + v).hidden = v !== name; });
-    Array.prototype.forEach.call(document.querySelectorAll('.nav-link'), function (a) {
+    Array.prototype.forEach.call(document.querySelectorAll('.nav-link, .app-menu a[data-view]'), function (a) {
       if (a.dataset.view === name) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
-    document.title = (name === 'today' ? 'OneStep \u2014 One small step. A better you.' : 'OneStep \u2014 ' + name.charAt(0).toUpperCase() + name.slice(1));
+    if (!$('app-menu').hidden) setMenu(false);
+    var titles = { discover: 'Discover', goals: 'My goals', calendar: 'Calendar and progress', journal: 'Journal', settings: 'Settings', help: 'Help' };
+    document.title = (name === 'today' ? 'OneStep \u2013 Daily Personal Growth App' : 'OneStep \u2013 ' + titles[name]);
     if (moveFocus) {
       window.scrollTo(0, 0);
       var heading = $(name + '-heading');
@@ -2329,7 +3650,9 @@ dialog::backdrop { background: rgba(10, 18, 14, .45); }
     }
     currentDay = key;
     calendarMonth = null;
+    selectedDay = null;
     state = loadState();
+    extras = loadExtras();
     renderAll();
     if (currentView === 'today') toast('A new day has started. Here\u2019s your next small step.');
     return true;
@@ -2357,8 +3680,9 @@ dialog::backdrop { background: rgba(10, 18, 14, .45); }
 
   function onStorageEvent(e) {
     if (e.storageArea && e.storageArea !== window.localStorage) return;
-    if (e.key !== null && e.key !== STORAGE_KEY) return;
+    if (e.key !== null && e.key !== STORAGE_KEY && e.key !== EXTRA_KEY) return;
     state = loadState();
+    extras = loadExtras();
     renderAll();
   }
 
@@ -2381,6 +3705,111 @@ dialog::backdrop { background: rgba(10, 18, 14, .45); }
     $('app-fatal').hidden = false;
     $('fatal-detail').textContent = 'Technical detail: ' + (err && err.message ? err.message : String(err));
   }
+
+  /* ==========================================================================
+     15b. Installable app: offline helper, updates, install and storage protection
+     ========================================================================== */
+  var App = {
+    registration: null,
+    installEvent: null,
+    reloading: false,
+    standalone: function () {
+      return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+    },
+    isAppleMobile: function () {
+      var ua = navigator.userAgent || '';
+      return /iPad|iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    },
+    supported: function () {
+      return 'serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1');
+    },
+    start: function () {
+      window.addEventListener('beforeinstallprompt', function (e) {
+        e.preventDefault(); // show OneStep's own Install button instead of the browser's banner
+        App.installEvent = e;
+        App.renderInstall();
+      });
+      window.addEventListener('appinstalled', function () {
+        App.installEvent = null;
+        App.renderInstall();
+        toast('OneStep is installed. You can open it from your home screen or apps.', 'success');
+      });
+      App.renderInstall();
+      App.renderPersist();
+      if (!App.supported()) return;
+      navigator.serviceWorker.register('sw.js', { scope: './' }).then(function (reg) {
+        App.registration = reg;
+        if (reg.waiting && navigator.serviceWorker.controller) App.showUpdate();
+        reg.addEventListener('updatefound', function () {
+          var worker = reg.installing;
+          if (!worker) return;
+          worker.addEventListener('statechange', function () {
+            // Only offer an update when an older version is already running this page.
+            if (worker.state === 'installed' && navigator.serviceWorker.controller) App.showUpdate();
+          });
+        });
+        // Look for a new version when the person comes back to the app.
+        document.addEventListener('visibilitychange', function () { if (!document.hidden) reg.update().catch(function () {}); });
+      }).catch(function (err) {
+        if (window.console) console.warn('[OneStep] Offline support is not available here.', err);
+      });
+      navigator.serviceWorker.addEventListener('controllerchange', function () {
+        if (App.reloading) return;
+        App.reloading = true;
+        location.reload();
+      });
+    },
+    showUpdate: function () { $('update-banner').hidden = false; },
+    applyUpdate: function () {
+      var reg = App.registration;
+      if (!reg || !reg.waiting) { location.reload(); return; }
+      if (hasUnsavedText()) {
+        toast('Save or finish your reflection first, then tap Update now.', 'error');
+        return;
+      }
+      $('update-now').disabled = true;
+      reg.waiting.postMessage({ type: 'SKIP_WAITING' });
+    },
+    install: function () {
+      var e = App.installEvent;
+      if (!e) return;
+      e.prompt();
+      e.userChoice.then(function () { App.installEvent = null; App.renderInstall(); }, function () {});
+    },
+    renderInstall: function () {
+      var status = $('install-status');
+      if (!status) return;
+      var ios = App.isAppleMobile();
+      $('install-actions').hidden = !App.installEvent;
+      $('install-ios').hidden = !(ios && !App.standalone());
+      if (App.standalone()) status.textContent = 'OneStep is installed and running as an app on this device.';
+      else if (App.installEvent) status.textContent = 'This browser can install OneStep. It takes a few seconds and keeps all your progress.';
+      else if (ios) status.textContent = 'On iPhone and iPad, install OneStep from Safari:';
+      else status.textContent = 'If your browser offers it, look for “Install app” or “Add to Home screen” in its menu. Some browsers don’t support installing websites; OneStep still works normally in them.';
+    },
+    renderPersist: function () {
+      var status = $('persist-status');
+      if (!status) return;
+      if (!navigator.storage || !navigator.storage.persisted) {
+        status.textContent = 'This browser decides on its own when to keep website data. Regular backups are the safest way to protect your progress.';
+        $('persist-actions').hidden = true;
+        return;
+      }
+      navigator.storage.persisted().then(function (yes) {
+        status.textContent = yes
+          ? 'This browser has agreed to keep OneStep’s data unless you delete it yourself.'
+          : 'This browser may clear website data when the device runs low on space. You can ask it to keep OneStep’s data. Backups are still a good idea.';
+        $('persist-actions').hidden = yes;
+      }, function () { $('persist-actions').hidden = true; });
+    },
+    persist: function () {
+      if (!navigator.storage || !navigator.storage.persist) return;
+      navigator.storage.persist().then(function (granted) {
+        toast(granted ? 'This browser will keep OneStep’s data.' : 'This browser didn’t agree right now. It often agrees after OneStep is installed or used regularly.', granted ? 'success' : undefined);
+        App.renderPersist();
+      }, function () { App.renderPersist(); });
+    }
+  };
 
   /* ==========================================================================
      16. Start-up
@@ -2431,8 +3860,10 @@ dialog::backdrop { background: rgba(10, 18, 14, .45); }
     $('reset-btn').addEventListener('click', guard(resetProgress));
 
     window.addEventListener('hashchange', guard(function () {
-      var name = (location.hash || '').replace(/^#\/?/, '');
-      if (name === '' || VIEWS.indexOf(name) !== -1) showView(viewFromHash(), true);
+      var h = parseHash();
+      if (!h.known) return;
+      showView(h.view, true);
+      handleSub(h.sub);
     }));
     document.querySelector('.skip-link').addEventListener('click', function (e) {
       e.preventDefault();
@@ -2440,6 +3871,97 @@ dialog::backdrop { background: rgba(10, 18, 14, .45); }
       main.focus();
       main.scrollIntoView();
     });
+    /* B-4: on phones the keyboard covers the bottom of the screen without resizing the page,
+       so after it opens, scroll the text box being typed in back into the visible area. */
+    var isTextBox = function (node) { return !!node && node.tagName === 'TEXTAREA'; };
+    var keepTextBoxVisible = function () {
+      var box = document.activeElement;
+      if (!isTextBox(box)) return;
+      var vv = window.visualViewport;
+      var visibleTop = vv ? vv.offsetTop : 0;
+      var visibleHeight = vv ? vv.height : window.innerHeight;
+      var r = box.getBoundingClientRect();
+      if (r.top < visibleTop || r.bottom + 12 > visibleTop + visibleHeight) {
+        box.scrollIntoView({ block: r.height + 24 > visibleHeight ? 'start' : 'center' });
+      }
+    };
+    document.addEventListener('focusin', function (e) {
+      if (!isTextBox(e.target)) return;
+      document.documentElement.classList.add('is-typing');
+      setTimeout(keepTextBoxVisible, 350); // after the keyboard has opened
+    });
+    document.addEventListener('focusout', function () {
+      setTimeout(function () { if (!isTextBox(document.activeElement)) document.documentElement.classList.remove('is-typing'); }, 0);
+    });
+    if (window.visualViewport) {
+      var vvQueued = false;
+      window.visualViewport.addEventListener('resize', function () {
+        if (vvQueued || !isTextBox(document.activeElement)) return;
+        vvQueued = true;
+        requestAnimationFrame(function () { vvQueued = false; keepTextBoxVisible(); });
+      });
+    }
+    /* OneStep 3.0 controls */
+    var searchTimer = null;
+    $('discover-search').addEventListener('input', function (e) {
+      clearTimeout(searchTimer);
+      var value = e.target.value;
+      searchTimer = setTimeout(guard(function () { discoverQuery = value.trim().slice(0, 60); renderExplore(Dates.today()); }), 150);
+    });
+    $('collection-filter').addEventListener('change', guard(function (e) { var v = e.target.value; updateExtras(function (ex) { ex.ui.discoverCollection = v; }); }));
+    $('manage-collections').addEventListener('click', guard(function () { renderCollectionsDialog(); $('collections-dialog').showModal(); }));
+    $('col-close').addEventListener('click', function () { $('collections-dialog').close(); });
+    $('cd-close').addEventListener('click', function () { $('challenge-dialog').close(); });
+    $('cd-new-collection').addEventListener('submit', guard(function (e) {
+      e.preventDefault();
+      if (addCollection($('cd-new-collection-name').value, dialogChallengeId)) $('cd-new-collection-name').value = '';
+    }));
+    $('challenge-fav').addEventListener('click', guard(function () { toggleFavorite($('challenge-card').dataset.challengeId); }));
+    $('whatsnew-dismiss').addEventListener('click', guard(function () {
+      updateExtras(function (ex) { ex.ui.whatsNew = '3.0'; });
+      $('challenge-title').setAttribute('tabindex', '-1');
+      $('challenge-title').focus();
+    }));
+    $('new-goal').addEventListener('click', guard(function () { openGoalDialog(null); }));
+    $('new-goal-empty').addEventListener('click', guard(function () { openGoalDialog(null); }));
+    $('goal-form').addEventListener('submit', guard(saveGoal));
+    $('goal-cancel').addEventListener('click', function () { $('goal-dialog').close(); });
+    $('goal-close').addEventListener('click', function () { $('goal-dialog').close(); });
+    $('goal-delete').addEventListener('click', guard(deleteGoal));
+    $('goal-category').addEventListener('change', guard(syncGoalForm));
+    Array.prototype.forEach.call(document.querySelectorAll('input[name="goal-cadence"]'), function (r) { r.addEventListener('change', guard(syncGoalForm)); });
+    $('goal-title').addEventListener('input', function () { $('goal-title-error').hidden = true; $('goal-title').removeAttribute('aria-invalid'); });
+    $('rem-daily-add').addEventListener('click', guard(function () { addReminder('daily', 'rem-daily-time', 'reminder-status'); }));
+    $('rem-reflect-add').addEventListener('click', guard(function () { addReminder('reflection', 'rem-reflect-time', 'reminder-status'); }));
+    $('ob-add-reminder').addEventListener('click', guard(function () { addReminder('daily', 'ob-time', 'ob-reminder-status'); }));
+    $('ob-next').addEventListener('click', guard(onboardingNext));
+    $('ob-back').addEventListener('click', guard(function () { showOnboardingStep(Math.max(1, obStep - 1)); }));
+    $('ob-skip').addEventListener('click', guard(function () { finishOnboarding(false); }));
+    $('onboarding').addEventListener('cancel', guard(function (e) { e.preventDefault(); finishOnboarding(false); }));
+    $('replay-onboarding').addEventListener('click', guard(openOnboarding));
+    Array.prototype.forEach.call(document.querySelectorAll('input[name="textsize"]'), function (r) {
+      r.addEventListener('change', guard(function (e) { var v = e.target.value; updateExtras(function (ex) { if (ex.prefs.textSize === v) return false; ex.prefs.textSize = v; }); }));
+    });
+    $('menu-btn').addEventListener('click', guard(function () { setMenu($('app-menu').hidden); }));
+    document.addEventListener('click', function (e) {
+      if (!$('app-menu').hidden && !e.target.closest('.menu-wrap')) setMenu(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !$('app-menu').hidden) { setMenu(false); $('menu-btn').focus(); }
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('#app-menu a'), function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+    /* Arrow keys move between days in the calendar */
+    $('calendar-body').addEventListener('keydown', function (e) {
+      var moves = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 };
+      if (!(e.key in moves) || !e.target.classList.contains('cal-day')) return;
+      var days = Array.prototype.slice.call(document.querySelectorAll('#calendar-body .cal-day'));
+      var next = days[days.indexOf(e.target) + moves[e.key]];
+      if (next) { e.preventDefault(); next.focus(); }
+    });
+
+    $('update-now').addEventListener('click', guard(App.applyUpdate));
+    $('install-btn').addEventListener('click', guard(App.install));
+    $('persist-btn').addEventListener('click', guard(App.persist));
     window.addEventListener('storage', guard(onStorageEvent));
     document.addEventListener('visibilitychange', guard(function () {
       if (document.hidden) { stopDayChecks(); return; }
@@ -2463,11 +3985,17 @@ dialog::backdrop { background: rgba(10, 18, 14, .45); }
 
   function start() {
     state = loadState();
+    extras = loadExtras();
     currentDay = Dates.today();
     bindEvents();
     renderAll();
     $('app-loading').hidden = true;
-    showView(viewFromHash(), false);
+    var h = parseHash();
+    showView(h.view, false);
+    handleSub(h.sub);
+    try { App.start(); } catch (e) { if (window.console) console.warn('[OneStep] App features unavailable', e); }
+    // First visit: a short, optional welcome. People who already use OneStep don't see it.
+    if (!extras.ui.onboarded && !state.ui.welcomed && state.completions.length === 0 && Storage.available) openOnboarding();
   }
 
   $('fatal-reload').addEventListener('click', function () { location.reload(); });
