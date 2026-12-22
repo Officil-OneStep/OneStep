@@ -1,5 +1,19 @@
 # OneStep changelog
 
+## 3.2.0
+- **72 new challenges:** 12 more in every category, for 180 in total. The original 108 are unchanged.
+- **More detail on each new challenge:** difficulty (Easy or Medium), a reflection question, and the recommended age group.
+- **Guided sets in Discover:** eight ready-made sets, such as Start small, Rest and calm, A week of kindness and Money basics.
+- **Age labels:** challenges best for older age groups show a label such as "Ages 13+". OneStep still doesn't ask anyone's age.
+- **Accessibility:** "Make today's step" buttons now say the same to screen readers as they show on screen.
+
+## 3.1.0
+- **Rest days:** missed one day? The next day, use your free rest day to keep your streak. You get one each month. It never counts as a completed step.
+- **Achievements:** 14 private badges in Calendar. Only you can see them; nothing is ranked or shared.
+- **Your profile:** add an optional nickname in Settings for a friendly greeting. It stays on your device.
+- **Home:** a greeting, a 7-day summary, and a daily suggestion from your chosen categories.
+- **Help:** a new section on streaks, rest days and achievements.
+
 ## 3.0.0
 A redesigned OneStep with goals, saved challenges and a calendar. Everything stays on your device.
 

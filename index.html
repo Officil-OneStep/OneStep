@@ -67,7 +67,7 @@
     "priceCurrency": "USD"
    },
    "featureList": [
-    "108 small daily personal growth challenges",
+    "180 small daily personal growth challenges",
     "Personal goals",
     "Saved challenges and collections",
     "Progress calendar and streaks",
@@ -415,6 +415,28 @@ textarea { scroll-margin: 16px 0 72px; }
 .week-strip li.is-today { color: var(--ink); }
 
 .milestone { margin-top: 16px; }
+.rest-offer { margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: var(--accent-soft, rgba(201,232,111,.25)); border: 1px solid var(--border); }
+.rest-offer p { margin: 0 0 10px; font-size: 14px; }
+.rest-status { margin: 10px 0 0; font-size: 13px; color: var(--muted); }
+.week-strip li.is-rest .week-dot { border: 2px dashed var(--brand, #1f5a47); background: transparent; color: var(--brand, #1f5a47); }
+.cal-day.is-rest { outline: 2px dashed var(--brand, #1f5a47); outline-offset: -4px; }
+.lg-rest { border: 2px dashed var(--brand, #1f5a47); background: transparent !important; }
+.greeting { font-weight: 600; }
+.ach-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.ach-list li { display: flex; gap: 12px; align-items: flex-start; padding: 12px; border-radius: 12px; border: 1px solid var(--border); }
+.ach-list li .ach-icon { flex: 0 0 auto; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--surface-2, rgba(0,0,0,.05)); color: var(--muted); }
+.ach-list li.is-earned .ach-icon { background: var(--brand, #1f5a47); color: #c9e86f; }
+.ach-list li b { display: block; font-size: 15px; }
+.ach-list li span.ach-desc { display: block; font-size: 13px; color: var(--muted); }
+.ach-list li span.ach-state { display: block; font-size: 12px; margin-top: 2px; font-weight: 600; }
+.ach-list li:not(.is-earned) span.ach-state { color: var(--muted); font-weight: 500; }
+.suggest-title { font-weight: 600; margin: 6px 0 2px; }
+.reflect-q { margin: 12px 0 0; font-size: 14px; color: var(--muted); }
+.reflect-q strong { color: inherit; }
+.guided-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+.guided-tools select { max-width: 100%; }
+.settings-section { min-width: 0; }
+#profile-form input { width: 100%; max-width: 360px; box-sizing: border-box; }
 .progress-track { height: 8px; border-radius: 99px; background: var(--surface-3); overflow: hidden; margin-top: 8px; }
 .progress-fill { height: 100%; background: var(--brand); border-radius: 99px; width: 0; transition: width .4s ease; }
 .milestone-label { font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; gap: 10px; }
@@ -916,7 +938,7 @@ button.cal-day:hover { box-shadow: inset 0 0 0 2px var(--line-strong); }
     <section class="view" id="view-today" data-view="today" aria-labelledby="today-heading" hidden>
       <div class="today-intro">
         <div>
-          <p class="today-date" id="today-date"></p>
+          <p class="today-date"><span class="greeting" id="greeting"></span> <span id="today-date"></span></p>
           <h1 id="today-heading" tabindex="-1">One small step.<br><span>A better you.</span></h1>
         </div>
         <p class="motivation"><svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg><span id="motivation-text"></span></p>
@@ -924,11 +946,11 @@ button.cal-day:hover { box-shadow: inset 0 0 0 2px var(--line-strong); }
 
       <section class="card welcome whats-new" id="whatsnew-card" aria-labelledby="whatsnew-heading" hidden>
         <div>
-          <h2 id="whatsnew-heading">New in OneStep 3.0</h2>
+          <h2 id="whatsnew-heading">New in OneStep 3.1</h2>
           <ul class="whats-new-list">
-            <li><strong>Goals:</strong> set a gentle weekly or monthly target, or none at all.</li>
-            <li><strong>Saved challenges:</strong> keep challenges for later and group them into collections.</li>
-            <li><strong>Calendar:</strong> see your steps, reflections and goals day by day.</li>
+            <li><strong>Rest days:</strong> missed a day? Use one free rest day each month to keep your streak.</li>
+            <li><strong>Achievements:</strong> private badges for your progress, in Calendar.</li>
+            <li><strong>Your profile:</strong> add a nickname in Settings for a friendlier welcome. It stays on this device.</li>
           </ul>
           <p class="card-sub">Everything you had before is still here, and new data stays on this device too.</p>
         </div>
@@ -959,6 +981,8 @@ button.cal-day:hover { box-shadow: inset 0 0 0 2px var(--line-strong); }
           <h2 id="challenge-title">Today’s step</h2>
           <ul class="meta-row">
             <li><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><span id="challenge-time"></span></li>
+            <li id="challenge-level-wrap" hidden><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg><span id="challenge-level"></span></li>
+            <li id="challenge-age-wrap" hidden><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg><span id="challenge-age"></span></li>
           </ul>
           <p class="challenge-desc" id="challenge-desc"></p>
           <div class="why-box"><strong>Why it helps</strong><span id="challenge-why"></span></div>
@@ -1006,6 +1030,11 @@ button.cal-day:hover { box-shadow: inset 0 0 0 2px var(--line-strong); }
               <div class="milestone-label"><span id="milestone-text"></span><span id="milestone-count"></span></div>
               <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="milestone-fill"></div></div>
             </div>
+            <div class="rest-offer" id="rest-offer" hidden>
+              <p id="rest-offer-text"></p>
+              <button class="btn btn-secondary btn-sm" type="button" id="rest-use">Use my rest day</button>
+            </div>
+            <p class="rest-status" id="rest-status"></p>
           </section>
 
           <section class="card card-pad" aria-labelledby="glance-heading">
@@ -1014,7 +1043,15 @@ button.cal-day:hover { box-shadow: inset 0 0 0 2px var(--line-strong); }
               <div class="mini-stat"><b id="glance-longest">0</b><span>Longest streak</span></div>
               <div class="mini-stat"><b id="glance-total">0</b><span>Steps completed</span></div>
             </div>
-            <div class="button-row"><a class="btn-link" href="#calendar-streaks">How streaks work</a></div>
+            <p class="card-sub" id="glance-week"></p>
+            <div class="button-row"><a class="btn-link" href="#calendar-streaks">How streaks work</a> <a class="btn-link" href="#calendar-achievements">Achievements</a></div>
+          </section>
+
+          <section class="card card-pad" aria-labelledby="suggest-heading" id="suggest-card" hidden>
+            <h2 class="card-title" id="suggest-heading">Something to try</h2>
+            <p class="suggest-title" id="suggest-title"></p>
+            <p class="card-sub" id="suggest-sub"></p>
+            <div class="button-row"><button class="btn btn-ghost btn-sm" type="button" id="suggest-open">See details</button></div>
           </section>
 
           <section class="card card-pad" aria-labelledby="home-goals-heading">
@@ -1036,7 +1073,7 @@ button.cal-day:hover { box-shadow: inset 0 0 0 2px var(--line-strong); }
     <section class="view" id="view-discover" data-view="discover" aria-labelledby="discover-heading" hidden>
       <div class="view-head">
         <h1 id="discover-heading" tabindex="-1">Discover</h1>
-        <p>Browse all 108 challenges. Save the ones you like for later, or make one today's step.</p>
+        <p>Browse all 180 challenges. Search, filter by category, or try a guided set. Save the ones you like for later.</p>
       </div>
       <div class="explore-tools">
         <div class="search-box">
@@ -1049,6 +1086,10 @@ button.cal-day:hover { box-shadow: inset 0 0 0 2px var(--line-strong); }
           <label for="collection-filter">Collection</label>
           <select id="collection-filter"></select>
           <button class="btn btn-ghost btn-sm" type="button" id="manage-collections"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-folder"/></svg>Manage collections</button>
+        </div>
+        <div class="guided-tools">
+          <label for="guided-filter">Guided set</label>
+          <select id="guided-filter"></select>
         </div>
         <p class="result-count" id="explore-count" aria-live="polite"></p>
       </div>
@@ -1121,6 +1162,7 @@ button.cal-day:hover { box-shadow: inset 0 0 0 2px var(--line-strong); }
             <li><span class="lg lg-done" aria-hidden="true"></span>Step completed</li>
             <li><span class="lg lg-note" aria-hidden="true"></span>Reflection</li>
             <li><span class="lg lg-goal" aria-hidden="true"></span>Goal logged</li>
+            <li><span class="lg lg-rest" aria-hidden="true"></span>Rest day</li>
           </ul>
         </section>
 
@@ -1143,6 +1185,12 @@ button.cal-day:hover { box-shadow: inset 0 0 0 2px var(--line-strong); }
         </section>
       </div>
 
+      <section class="card card-pad" id="calendar-achievements" aria-labelledby="ach-heading">
+        <h2 class="card-title" id="ach-heading">Achievements</h2>
+        <p class="card-sub" id="ach-sub"></p>
+        <ul class="ach-list" id="ach-list"></ul>
+      </section>
+
       <details class="card explainer" id="streak-explainer">
         <summary>How streaks work <svg class="icon" aria-hidden="true"><use href="#i-chev-down"/></svg></summary>
         <div class="explainer-body">
@@ -1150,7 +1198,8 @@ button.cal-day:hover { box-shadow: inset 0 0 0 2px var(--line-strong); }
             <li>A day counts when you mark that day's step as done. Each day counts once.</li>
             <li>Your streak is the number of calendar days in a row with a completed step, based on your device's local date.</li>
             <li>If today isn't done yet, yesterday's streak stays safe until midnight, so there's no rush.</li>
-            <li>Missing a day starts a fresh streak. Your longest streak and full history are always kept.</li>
+            <li>Missed a day? The next day, you can use a free <strong>rest day</strong> to keep your streak. You get one rest day each month. It keeps your streak going, but it isn't counted as a completed step.</li>
+            <li>If you miss more than one day, your next step starts a fresh streak. Your longest streak and full history are always kept.</li>
             <li>Daylight-saving changes don't affect your streak, because OneStep counts calendar dates, not hours.</li>
             <li>If you travel to another time zone, days follow your device's local date at the moment you complete a step.</li>
           </ul>
@@ -1216,6 +1265,17 @@ button.cal-day:hover { box-shadow: inset 0 0 0 2px var(--line-strong); }
             <li>Pause a goal when life gets busy, and resume it later. Nothing is lost and nothing is counted against you.</li>
           </ul></div>
         </details>
+        <details class="card explainer"><summary>Streaks, rest days and achievements <svg class="icon" aria-hidden="true"><use href="#i-chev-down"/></svg></summary>
+          <div class="explainer-body">
+            <ul>
+              <li>Your streak counts the days in a row with a completed step.</li>
+              <li>Missed one day? The next day, Home offers your free <strong>rest day</strong>. You get one each month. It keeps your streak going but isn't counted as a step. A rest day can only cover yesterday, so your history stays honest.</li>
+              <li>If a streak ends, nothing is lost. Your longest streak, history and journal are always kept.</li>
+              <li>Achievements are private badges in Calendar. Only you can see them, and they're never shared or ranked.</li>
+            </ul>
+            <p><a href="#calendar-streaks">More about streaks</a> · <a href="#calendar-achievements">See your achievements</a></p>
+          </div>
+        </details>
         <details class="card explainer"><summary>Reminders <svg class="icon" aria-hidden="true"><use href="#i-chev-down"/></svg></summary>
           <div class="explainer-body"><ul>
             <li>OneStep doesn't send notifications yet. Instead, it can add a repeating reminder to your phone's or computer's calendar app.</li>
@@ -1258,6 +1318,17 @@ button.cal-day:hover { box-shadow: inset 0 0 0 2px var(--line-strong); }
       </div>
 
       <div class="settings-stack">
+        <section class="card settings-section" id="settings-profile" aria-labelledby="profile-heading">
+          <h2 id="profile-heading">Your profile</h2>
+          <p>Optional. Your nickname is only used to greet you, and it stays on this device. OneStep never shares it.</p>
+          <form id="profile-form" novalidate>
+            <label class="field-label" for="profile-nickname">Nickname</label>
+            <input type="text" id="profile-nickname" maxlength="30" autocomplete="nickname" placeholder="For example: Sam">
+            <div class="button-row"><button class="btn btn-primary btn-sm" type="submit" id="profile-save">Save nickname</button></div>
+            <p class="status-line" id="profile-status" role="status"></p>
+          </form>
+        </section>
+
         <section class="card settings-section" aria-labelledby="pref-heading">
           <h2 id="pref-heading">Challenge preferences</h2>
           <p>Choose the kinds of steps you'd like. Your daily step will come from these categories.</p>
@@ -1377,9 +1448,10 @@ button.cal-day:hover { box-shadow: inset 0 0 0 2px var(--line-strong); }
       <button class="icon-btn" type="button" id="cd-close" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
     <h2 id="cd-title" tabindex="-1"></h2>
-    <ul class="meta-row"><li><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><span id="cd-time"></span></li><li id="cd-done-wrap"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span id="cd-done"></span></li></ul>
+    <ul class="meta-row"><li><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><span id="cd-time"></span></li><li id="cd-done-wrap"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span id="cd-done"></span></li><li id="cd-level-wrap" hidden><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg><span id="cd-level"></span></li><li id="cd-age-wrap" hidden><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg><span id="cd-age"></span></li></ul>
     <p class="challenge-desc" id="cd-desc"></p>
     <div class="why-box"><strong>Why it helps</strong><span id="cd-why"></span></div>
+    <p class="reflect-q" id="cd-reflect" hidden></p>
     <div class="button-row" id="cd-actions"></div>
     <fieldset id="cd-collections" hidden>
       <legend>Collections</legend>
@@ -1494,7 +1566,7 @@ button.cal-day:hover { box-shadow: inset 0 0 0 2px var(--line-strong); }
      Everything that a future version might change (packs, languages, cloud
      storage) is kept in clearly separated sections.
      ========================================================================== */
-  var APP_VERSION = '3.0.0';
+  var APP_VERSION = '3.2.0';
   var SCHEMA_VERSION = 2;
   var STORAGE_KEY = 'onestep:v2';
   var BACKUP_KEY = 'onestep:v2:damaged-backup';
@@ -1511,6 +1583,10 @@ button.cal-day:hover { box-shadow: inset 0 0 0 2px var(--line-strong); }
      second record, so the original onestep:v2 record keeps exactly the same format. Older
      versions of OneStep can still read everything they know about. */
   var EXTRA_KEY = 'onestep:v3:plus';
+  /* 3.1 data lives in its own key, so going back to 3.0 can never remove it. */
+  var MORE_KEY = 'onestep:v31:more';
+  var MORE_BACKUP_KEY = 'onestep:v31:more:damaged-backup';
+  var NICKNAME_MAX = 30;
   var EXTRA_BACKUP_KEY = 'onestep:v3:plus:damaged-backup';
   var GOAL_TITLE_MAX = 80;
   var GOAL_WHY_MAX = 200;
@@ -1558,6 +1634,18 @@ button.cal-day:hover { box-shadow: inset 0 0 0 2px var(--line-strong); }
     c('gr-16', 'growth', 5, 10, 'Let go of one small drain', 'Identify one minor habit, notification or commitment that takes time without giving you much back. Decide how you will reduce it this week.', 'Protecting a little time creates room for what matters more.'),
     c('gr-17', 'growth', 3, 5, 'Write your own encouragement', 'Write one encouraging sentence you would like to hear on a difficult day. Save it somewhere you can find it quickly.', 'Encouragement in your own words can be easier to believe when you need it.'),
     c('gr-18', 'growth', 10, 15, 'Look back on the past month', 'Look through your calendar, messages or photos from the past month. Note one moment you are glad happened and one thing you would like more of.', 'Regular reflection helps you steer your life instead of drifting.'),
+    c('gr-19', 'growth', 5, 10, 'Spot a small act of courage', 'Think of a moment this week when you did something even though it felt a bit hard, like asking a question or trying again. Write what you did in two sentences.', 'Noticing your own courage makes it easier to find again next time.'),
+    c('gr-20', 'growth', 3, 5, 'Make a not-to-do list', 'Write three things you will avoid today because they usually drain your time or mood, such as hitting snooze or rushing breakfast. Keep the list where you can see it.', 'Deciding what to skip protects time for what matters.'),
+    c('gr-21', 'growth', 10, 15, 'Do a three-question weekly review', 'Answer three questions in a few lines each: What went well this week? What felt hard? What is one thing I will try differently next week?', 'A short, regular review turns a busy week into lessons you can use.'),
+    c('gr-22', 'growth', 5, 10, 'Turn a worry into a plan', 'Write down one thing you are worried about. Split it into two lists: what you can influence and what you cannot. Choose one small action from the first list.', 'Separating what you can and cannot change helps you put energy where it counts.'),
+    c('gr-23', 'growth', 3, 5, 'Find words that fit your week', 'Find a short quote, proverb or line from a book that fits how your week is going. Copy it out and add one sentence on why you chose it.', 'Putting a feeling into someone else’s words can help you understand it.'),
+    c('gr-24', 'growth', 5, 10, 'Practise a kind no', 'Think of something you are often asked to do when you do not have time. Write a polite, clear way to say no, then say it out loud twice.', 'Practising a kind refusal makes it easier to protect your time without guilt.'),
+    c('gr-25', 'growth', 2, 5, 'Start a proud-of box', 'Write one thing you are proud of on a small piece of paper and put it in a box, jar or envelope. Add a new note whenever you like.', 'A collection of real wins is something to read on a day that feels hard.'),
+    c('gr-26', 'growth', 3, 5, 'Make a tiny daily promise', 'Choose a promise small enough to keep every day for a week, such as making your bed or reading one page. Write it down and decide when you will do it.', 'Keeping small promises to yourself builds trust in your own word.'),
+    c('gr-27', 'growth', 10, 15, 'Describe a great ordinary day', 'Write what a realistic, really good ordinary day would look like for you, from morning to evening. Underline one part you could try this week.', 'Knowing what a good day looks like helps you build more of them on purpose.'),
+    c('gr-28', 'growth', 5, 10, 'Add the word “yet”', 'Write three things you cannot do yet. Add “yet” to the end of each sentence, then write one first step for one of them.', 'Seeing skills as learnable keeps you open to trying.'),
+    c('gr-29', 'growth', 10, 15, 'Compare your time with your values', 'Write down roughly how you spent yesterday. Next to it, list three things that matter most to you. Note one place where they match and one where they do not.', 'Seeing where your time goes is the first step to spending it on what matters.'),
+    c('gr-30', 'growth', 5, 10, 'Give advice to your younger self', 'Imagine you could send a short note to yourself from three years ago. Write three pieces of advice you would give.', 'Looking back shows you how much you have already learned and grown.'),
 
     /* ---- Health & wellness ---- */
     c('he-01', 'health', 2, 3, 'Drink a glass of water slowly', 'Pour a glass of water and drink it slowly, away from screens. Then choose a time later today for another one.', 'Regular drinking water is an easy way to support your energy and concentration.'),
@@ -1578,6 +1666,18 @@ button.cal-day:hover { box-shadow: inset 0 0 0 2px var(--line-strong); }
     c('he-16', 'health', 3, 5, 'Make water easy to reach', 'Fill a bottle or glass of water and put it where you will spend most of your time tomorrow.', 'Making a healthy choice convenient helps when you are busy.'),
     c('he-17', 'health', 5, 10, 'Spend a few minutes with nature', 'Water a plant, look at trees or the sky, or sit near something green for five minutes. Just notice what you see.', 'Even brief time with nature can feel refreshing.'),
     c('he-18', 'health', 2, 3, 'Listen closely for two minutes', 'Sit quietly and listen to the sounds around you for two minutes. Silently name each sound you notice.', 'Focusing on one sense gives a busy mind a short, restful break.'),
+    c('he-19', 'health', 5, 10, 'Make your sleep space more restful', 'Change one thing in the place where you sleep to make it calmer: darker, quieter, tidier or a more comfortable temperature.', 'A calmer sleep space can make winding down easier.'),
+    c('he-20', 'health', 2, 3, 'Wash your hands the thorough way', 'Next time you wash your hands, take about 20 seconds and clean every part: palms, backs, between fingers, thumbs and nails.', 'Washing thoroughly is one of the simplest ways to help stop germs spreading.'),
+    c('he-21', 'health', 5, 10, 'Lighten your bag', 'Empty the bag you carry most days. Put back only what you really need and take out anything heavy you rarely use.', 'A lighter bag is kinder to your shoulders and back.'),
+    c('he-22', 'health', 3, 5, 'Practise standing balance safely', 'Stand next to a wall or sturdy chair and hold on lightly. Lift one foot a little off the floor for up to 20 seconds, then switch. Stop if anything feels uncomfortable.', 'Gentle balance practice helps your body stay steady and aware.'),
+    c('he-23', 'health', 5, 10, 'Write your calm-down list', 'Write three to five things that help you feel calmer, such as a song, a place, a person or an activity. Keep the list somewhere easy to find.', 'Having ideas ready means you don’t have to think of them in a stressful moment.'),
+    c('he-24', 'health', 2, 3, 'Brush for the full two minutes', 'When you brush your teeth today, use a timer or a song to brush for two full minutes, reaching every tooth.', 'Giving brushing the full time helps keep your teeth and gums healthy.'),
+    c('he-25', 'health', 3, 5, 'Give your phone a bedtime spot', 'Tonight, charge your phone somewhere you cannot reach from bed, and use a regular alarm clock if you need one.', 'Keeping your phone out of reach makes late-night scrolling less tempting.'),
+    c('he-26', 'health', 10, 20, 'Take a walk-and-talk', 'Go for a short, easy walk with someone from your home and talk about anything on your mind. If walking is not comfortable, sit together somewhere new instead.', 'Moving gently and talking with someone you know can lift your day.'),
+    c('he-27', 'health', 3, 5, 'Make your screen easier on your eyes', 'Adjust one screen you use a lot: increase the text size, lower the brightness at night, or turn on a dark or night mode.', 'Small display changes can make reading on screens more comfortable.'),
+    c('he-28', 'health', 5, 10, 'Look up how much sleep you need', 'Use a trusted health website or school resource to find the recommended hours of sleep for your age. Compare it with how much you slept last night.', 'Knowing the guideline helps you set a bedtime that suits you.'),
+    c('he-29', 'health', 5, 10, 'Laugh on purpose', 'Spend five minutes with something that makes you laugh: a funny book, a silly memory, a comedy clip or a joke with someone at home.', 'Laughing is a quick way to break up a heavy or busy day.'),
+    c('he-30', 'health', 15, 20, 'Help make a simple meal', 'Help prepare a simple meal or snack with others at home, like washing vegetables, setting out ingredients or stirring. Ask a grown-up first before using heat or knives.', 'Helping in the kitchen builds a useful life skill and makes food more fun.'),
 
     /* ---- Learning ---- */
     c('le-01', 'learning', 5, 10, 'Learn one new thing', 'Pick a topic you have been curious about. Spend five minutes learning one new fact, then explain it in your own words.', 'Explaining something in your own words helps you remember it.'),
@@ -1598,6 +1698,18 @@ button.cal-day:hover { box-shadow: inset 0 0 0 2px var(--line-strong); }
     c('le-16', 'learning', 5, 10, 'Draw what you learned', 'Take an idea you learned recently and sketch it as a simple diagram with labels.', 'Turning words into pictures can deepen your understanding.'),
     c('le-17', 'learning', 5, 5, 'Observe something for five minutes', 'Watch how something ordinary behaves, such as a shadow moving, rain falling or a plant in the breeze. Write one question it makes you wonder about.', 'Careful observation is where scientific thinking begins.'),
     c('le-18', 'learning', 5, 10, 'Learn one first-aid basic', 'Check the emergency phone number where you live, then read one basic first-aid tip from an official health or Red Cross / Red Crescent source.', 'A little preparation can help you stay calm if someone ever needs help.'),
+    c('le-19', 'learning', 10, 15, 'Find three stars or constellations', 'Look up three bright stars or constellations you can see from where you live this month. On a clear evening, try to spot one with someone from your home.', 'Recognising the night sky connects you to something much bigger than your day.'),
+    c('le-20', 'learning', 5, 10, 'See how something is made', 'Watch a short video (with a grown-up\u2019s OK if you are under 13) or read a book or article about how an everyday item is made, like pencils, bread or glass. Write down the three main steps.', 'Knowing how things are made makes ordinary objects more interesting.'),
+    c('le-21', 'learning', 5, 10, 'Learn a greeting in sign language', 'Look up how to sign “hello” and “thank you” in the sign language used where you live. Practise until you can do both smoothly.', 'Learning a little sign language is a small step towards including more people.'),
+    c('le-22', 'learning', 10, 15, 'Discover your area’s history', 'Find one event, building or person from the history of your town or region. Write two facts you did not know.', 'Learning local history makes familiar places feel new.'),
+    c('le-23', 'learning', 5, 10, 'Explain a word from the news', 'Pick one word or idea you have seen in the news but are not sure about, such as “inflation” or “climate”. Look it up in a reliable source and explain it in one sentence.', 'Understanding the words in the news helps you follow what is happening in the world.'),
+    c('le-24', 'learning', 5, 10, 'Measure with your body', 'Measure your hand span and the length of your normal step with a ruler or tape. Use them to estimate the size of a table or a room, then check.', 'Knowing your own measurements gives you a handy way to estimate anywhere.'),
+    c('le-25', 'learning', 5, 10, 'Sort needs and wants', 'Write a list of ten things you or your household buy or use. Mark each one as a need or a want, and talk about any that are hard to decide.', 'Telling needs from wants is a first step to making good choices with money.'),
+    c('le-26', 'learning', 10, 15, 'Write a polite email', 'Learn the parts of a clear email: a greeting, the reason you are writing, any details, a thank-you and your name. Write a practice email to a teacher or club leader. You don’t need to send it.', 'Clear, polite messages help people take you seriously and reply faster.'),
+    c('le-27', 'learning', 5, 15, 'Name a plant, tree or bird nearby', 'Pick one plant, tree or bird you see often. Use a book, a nature guide or an app with a grown-up’s OK to find its name and one interesting fact.', 'Knowing the names of living things helps you notice more of the world around you.'),
+    c('le-28', 'learning', 5, 10, 'Learn what makes a strong password', 'Read a trusted guide on strong passwords, such as using a long phrase of random words. Check one of your own passwords against it, without sharing it with anyone.', 'Strong passwords are one of the easiest ways to protect your accounts.'),
+    c('le-29', 'learning', 5, 10, 'Spot how an advert persuades', 'Look closely at one advert on a poster, a package or a screen. Write down two ways it tries to make you want the product, such as music, colours or a famous face.', 'Seeing how adverts work helps you decide for yourself.'),
+    c('le-30', 'learning', 10, 15, 'See how saving grows', 'Use a trusted savings calculator, or a pencil and paper, to see how a small amount saved each week adds up over one, five and ten years.', 'Seeing small amounts grow over time makes saving feel worthwhile.'),
 
     /* ---- Productivity ---- */
     c('pr-01', 'productivity', 5, 10, 'Make one small space easier to use', 'Choose one small area, such as a bag pocket, one shelf or one folder on your computer, and spend a few minutes putting it in order.', 'Organising just one area is achievable and makes daily life a little smoother.'),
@@ -1618,6 +1730,18 @@ button.cal-day:hover { box-shadow: inset 0 0 0 2px var(--line-strong); }
     c('pr-16', 'productivity', 5, 15, 'Estimate, then time it', 'Before a small task, guess how long it will take. Time it, then compare the result with your guess.', 'Better estimates lead to more realistic plans.'),
     c('pr-17', 'productivity', 2, 3, 'Name the very next action', 'For one ongoing project, write the next physical action, for example “Open the document and write the title”.', 'A specific next action makes starting almost automatic.'),
     c('pr-18', 'productivity', 3, 5, 'Set a stopping time', 'Decide when you will finish work or study today. When that time comes, do one small closing action, such as tidying your desk or writing tomorrow\u2019s first task.', 'A clear end to the day helps you rest properly.'),
+    c('pr-19', 'productivity', 10, 15, 'Try the one-touch rule', 'For the next five papers, messages or small jobs you pick up, deal with each one straight away: answer it, file it, bin it or schedule it.', 'Handling things once stops small tasks from piling up.'),
+    c('pr-20', 'productivity', 20, 20, 'Find your best focus spot', 'Work or study in two different places for 10 minutes each, such as the kitchen table and a quiet corner. Note where you focused better.', 'Where you work can change how well you concentrate.'),
+    c('pr-21', 'productivity', 5, 10, 'Plan tomorrow in three blocks', 'Split tomorrow into morning, afternoon and evening. Give each block one main thing to do.', 'Simple time blocks give your day a shape without a strict schedule.'),
+    c('pr-22', 'productivity', 20, 20, 'Keep a distraction parking list', 'Before a 20-minute task, put a notepad next to you. Whenever another thought pops up, write it down and get straight back to the task.', 'Writing distractions down lets you deal with them later instead of now.'),
+    c('pr-23', 'productivity', 15, 15, 'Plan a weekly reset', 'Choose a regular 15-minute slot each week to reset: tidy your space, check your bag, and look at the week ahead. Do your first one today.', 'A short weekly reset stops small messes from becoming big ones.'),
+    c('pr-24', 'productivity', 3, 5, 'Write a must, should, could list', 'For tomorrow, write one thing you must do, two you should do, and three you could do if there is time.', 'Sorting tasks by importance helps you start with what matters most.'),
+    c('pr-25', 'productivity', 5, 10, 'Give a goal a date', 'Pick something you have wanted to do for a while. Choose a realistic date to finish it and write the very first step.', 'A date turns a someday wish into a real plan.'),
+    c('pr-26', 'productivity', 5, 10, 'Prepare two questions', 'Before your next class, lesson, meeting or appointment, write two questions you want answered.', 'Arriving with questions helps you get more out of the time.'),
+    c('pr-27', 'productivity', 5, 15, 'Finish an almost-done task', 'Find something that is nearly finished, like a half-written message, a project needing one last step, or laundry to put away. Finish it.', 'Finishing what is almost done clears your mind and feels good.'),
+    c('pr-28', 'productivity', 5, 10, 'Start a someday list', 'Write down ideas and plans you are not ready for yet, such as books, trips or projects. Keep the list in one place so you can stop holding them in your head.', 'Capturing ideas frees your mind without losing them.'),
+    c('pr-29', 'productivity', 10, 15, 'Plan a week of spending', 'Write down the money you expect to have this week, from pocket money or pay, and plan what it will go towards. Check back at the end of the week.', 'A simple plan helps money last and makes choices easier.'),
+    c('pr-30', 'productivity', 10, 15, 'Check one regular payment', 'Look at one subscription or regular payment you pay for. Decide whether you still use it enough to keep it, and make a note to review it again in three months.', 'Regular payments are easy to forget, so a quick check can save money.'),
 
     /* ---- Creativity ---- */
     c('cr-01', 'creativity', 5, 10, 'Make a tiny piece of something', 'Write a three-sentence story, sketch a simple object, or design a small pattern. The goal is to make something, not to make it perfect.', 'Finishing small creative pieces builds confidence and momentum.'),
@@ -1638,6 +1762,18 @@ button.cal-day:hover { box-shadow: inset 0 0 0 2px var(--line-strong); }
     c('cr-16', 'creativity', 5, 10, 'Rearrange something familiar', 'Rearrange a few items on a shelf or desk, or change your phone wallpaper, to give a familiar space a fresh look.', 'Small visual changes can make familiar places feel new.'),
     c('cr-17', 'creativity', 5, 10, 'Build a playlist for a mood', 'Create a short playlist of five songs for a specific mood or activity, such as focusing, cooking or relaxing.', 'Choosing and arranging things is a creative skill too.'),
     c('cr-18', 'creativity', 5, 15, 'Sketch something in front of you', 'Draw a simple object in front of you, looking at the object more often than at the paper.', 'Drawing from observation sharpens your attention to detail.'),
+    c('cr-19', 'creativity', 10, 20, 'Draw a four-panel comic', 'Draw a comic in four boxes about something funny or surprising from your week. Stick figures are perfect.', 'Comics turn everyday moments into stories with a beginning, middle and end.'),
+    c('cr-20', 'creativity', 10, 15, 'Tell a story in three photos', 'Using objects at home only (no people), take three photos that tell a short story together. Give the story a title.', 'Telling a story with pictures trains you to think about order and detail.'),
+    c('cr-21', 'creativity', 5, 10, 'Write as an everyday object', 'Write a short letter from the point of view of an object you use every day, like your shoes, a pillow or a pencil. What would it say to you?', 'Seeing the world from a new viewpoint stretches your imagination.'),
+    c('cr-22', 'creativity', 5, 10, 'Invent a new holiday', 'Make up a new holiday. Give it a name, a date and three ways people would celebrate it.', 'Inventing traditions is a fun way to think about what you value.'),
+    c('cr-23', 'creativity', 10, 15, 'Redesign an everyday object', 'Choose something that annoys you a little, like a lid, a bag or a remote. Sketch a better version and label what you changed.', 'Design thinking starts with noticing small problems.'),
+    c('cr-24', 'creativity', 10, 15, 'Write a short conversation', 'Write a conversation of about ten lines between two characters who want different things, such as a cat and a dog sharing a sofa.', 'Dialogue teaches you how people show who they are through what they say.'),
+    c('cr-25', 'creativity', 15, 20, 'Make a paper collage', 'Cut or tear shapes from old magazines, leaflets or wrapping paper and arrange them into a picture on a theme you choose.', 'Working with ready-made colours and shapes frees you from drawing perfectly.'),
+    c('cr-26', 'creativity', 5, 10, 'Create a secret code', 'Invent a simple code, such as swapping letters or using symbols. Write a short secret message and share the key with someone you know.', 'Codes mix creativity with logic and patterns.'),
+    c('cr-27', 'creativity', 5, 10, 'Describe a colour without naming it', 'Pick a colour and describe it using only feelings, sounds, tastes and memories. Let someone you know guess which colour it is.', 'Describing something in a new way builds a richer vocabulary.'),
+    c('cr-28', 'creativity', 15, 20, 'Build something from recycling', 'Make something useful or fun from clean recycling, like a pencil holder from a tin with taped edges, or a model from cardboard.', 'Reusing materials is creative and kind to the planet.'),
+    c('cr-29', 'creativity', 5, 10, 'Review something you love', 'Write a short review of a book, game, song or film you love. Include what it is about, what you liked, and who would enjoy it.', 'Explaining why you like something helps you understand your own taste.'),
+    c('cr-30', 'creativity', 10, 15, 'Design a menu for an imaginary café', 'Invent a café with a name and a theme, then design its menu with five items and creative names.', 'Mixing words, ideas and design is good practice for any creative project.'),
 
     /* ---- Social connections ---- */
     c('so-01', 'social', 2, 5, 'Send a thoughtful thank-you', 'Send someone a sincere thank-you, or tell them one specific thing you appreciate about their help. A short message is enough.', 'Expressing gratitude strengthens relationships for both people.'),
@@ -1657,7 +1793,19 @@ button.cal-day:hover { box-shadow: inset 0 0 0 2px var(--line-strong); }
     c('so-15', 'social', 2, 5, 'Follow up on something someone shared', 'Recall something a friend or family member mentioned recently, such as a test, trip or project, and ask how it went.', 'Following up shows that you were really listening.'),
     c('so-16', 'social', 2, 2, 'Be the first to say hello', 'Greet someone first today, such as a neighbour, classmate or colleague, with a smile or a simple hello.', 'Small greetings make shared spaces feel friendlier.'),
     c('so-17', 'social', 5, 10, 'Ask for someone\u2019s advice', 'Ask someone you trust for their view on a small decision, and thank them for their perspective.', 'Asking for advice shows respect and can strengthen trust.'),
-    c('so-18', 'social', 2, 5, 'Share a light moment', 'Share a kind joke, a funny memory or a harmless funny picture with someone who would enjoy it.', 'Laughing together is one of the simplest ways to connect.')
+    c('so-18', 'social', 2, 5, 'Share a light moment', 'Share a kind joke, a funny memory or a harmless funny picture with someone who would enjoy it.', 'Laughing together is one of the simplest ways to connect.'),
+    c('so-19', 'social', 10, 15, 'Ask about a family memory', 'Ask an older relative or family friend you know well about a memory from when they were your age. Write down one detail you want to remember.', 'Family stories help you understand where you come from.'),
+    c('so-20', 'social', 5, 10, 'Plan a small surprise at home', 'Do something small and kind for someone you live with without being asked, like making them a drink or leaving a thank-you note.', 'Small surprises show people that you notice them.'),
+    c('so-21', 'social', 15, 20, 'Play a game together', 'Play a board game, card game or simple game with people at home or friends you know, with phones put away.', 'Playing together builds connection through laughter and teamwork.'),
+    c('so-22', 'social', 5, 10, 'Make a small apology', 'Think of a small thing you would like to put right with someone you know. Write how you would say sorry, then say it if it feels right.', 'A sincere apology can repair a relationship and lighten your mind.'),
+    c('so-23', 'social', 5, 10, 'Ask a better question', 'Instead of “How was your day?”, ask someone at home or a friend a more specific question, such as “What made you laugh today?” Listen to the answer.', 'Specific questions lead to more interesting conversations.'),
+    c('so-24', 'social', 10, 15, 'Teach someone a skill', 'Teach a family member or friend something you are good at, like a game move, a drawing trick or a phone feature. Let them try it themselves.', 'Teaching helps someone else and deepens your own understanding.'),
+    c('so-25', 'social', 5, 10, 'Note birthdays that matter', 'Add the birthdays of three friends or family members to a calendar or notebook so you will remember them.', 'Remembering important days is a simple way to show you care.'),
+    c('so-26', 'social', 10, 15, 'Write a real letter', 'Write a short letter by hand to a relative or friend you know, telling them about your week. Give it to them or post it with a grown-up\u2019s help.', 'A handwritten letter is something people often keep for years.'),
+    c('so-27', 'social', 5, 10, 'Make a kindness plan', 'Write three small, kind things you will do this week for people you know, such as helping with a chore or sharing a snack.', 'Planning kindness makes it more likely to happen.'),
+    c('so-28', 'social', 5, 15, 'Find three things in common', 'In a conversation with a classmate, colleague or friend you know, find three things you have in common that you did not know about.', 'Shared interests are the start of stronger friendships.'),
+    c('so-29', 'social', 5, 15, 'Repeat their view first', 'Next time you disagree with someone you know, first say their point back in your own words and check you got it right. Then share your view.', 'Showing you understand someone helps disagreements stay calm.'),
+    c('so-30', 'social', 10, 15, 'Explore a way to volunteer', 'Find one volunteering activity that suits your age and interests, such as helping at a school event or a local group. If you are under 16, do this with a parent or guardian.', 'Volunteering connects you with your community and builds skills.')
   ];
 
   /* ==========================================================================
@@ -1696,6 +1844,27 @@ button.cal-day:hover { box-shadow: inset 0 0 0 2px var(--line-strong); }
      ========================================================================== */
   var $ = function (id) { return document.getElementById(id); };
   var CHALLENGE_BY_ID = {};
+  /* 3.2: extra details per challenge. minAge = youngest recommended age group; maxAge where needed (none so far).
+     Safety: every challenge was reviewed by Claude against the OneStep safety rules (Dec 2026); adult sign-off pending. */
+  var CHALLENGE_META = {"gr-01":{"minAge":9},"gr-02":{"minAge":9},"gr-03":{"minAge":9},"gr-04":{"minAge":9},"gr-05":{"minAge":9},"gr-06":{"minAge":9},"gr-07":{"minAge":9},"gr-08":{"minAge":9},"gr-09":{"minAge":9},"gr-10":{"minAge":9},"gr-11":{"minAge":9},"gr-12":{"minAge":9},"gr-13":{"minAge":9},"gr-14":{"minAge":9},"gr-15":{"minAge":9},"gr-16":{"minAge":9},"gr-17":{"minAge":9},"gr-18":{"minAge":13},"he-01":{"minAge":9},"he-02":{"minAge":9},"he-03":{"minAge":9},"he-04":{"minAge":9},"he-05":{"minAge":9},"he-06":{"minAge":9},"he-07":{"minAge":9},"he-08":{"minAge":9},"he-09":{"minAge":9},"he-10":{"minAge":9},"he-11":{"minAge":9},"he-12":{"minAge":9},"he-13":{"minAge":9},"he-14":{"minAge":9},"he-15":{"minAge":9},"he-16":{"minAge":9},"he-17":{"minAge":9},"he-18":{"minAge":9},"le-01":{"minAge":9},"le-02":{"minAge":9},"le-03":{"minAge":9},"le-04":{"minAge":9},"le-05":{"minAge":9},"le-06":{"minAge":9},"le-07":{"minAge":9},"le-08":{"minAge":9},"le-09":{"minAge":9},"le-10":{"minAge":9},"le-11":{"minAge":13},"le-12":{"minAge":9},"le-13":{"minAge":9},"le-14":{"minAge":9},"le-15":{"minAge":9},"le-16":{"minAge":9},"le-17":{"minAge":9},"le-18":{"minAge":9},"pr-01":{"minAge":9},"pr-02":{"minAge":9},"pr-03":{"minAge":9},"pr-04":{"minAge":9},"pr-05":{"minAge":9},"pr-06":{"minAge":13},"pr-07":{"minAge":9},"pr-08":{"minAge":9},"pr-09":{"minAge":9},"pr-10":{"minAge":9},"pr-11":{"minAge":13},"pr-12":{"minAge":9},"pr-13":{"minAge":13},"pr-14":{"minAge":13},"pr-15":{"minAge":9},"pr-16":{"minAge":9},"pr-17":{"minAge":9},"pr-18":{"minAge":9},"cr-01":{"minAge":9},"cr-02":{"minAge":9},"cr-03":{"minAge":9},"cr-04":{"minAge":9},"cr-05":{"minAge":9},"cr-06":{"minAge":9},"cr-07":{"minAge":9},"cr-08":{"minAge":9},"cr-09":{"minAge":9},"cr-10":{"minAge":9},"cr-11":{"minAge":9},"cr-12":{"minAge":9},"cr-13":{"minAge":9},"cr-14":{"minAge":9},"cr-15":{"minAge":9},"cr-16":{"minAge":9},"cr-17":{"minAge":9},"cr-18":{"minAge":9},"so-01":{"minAge":9},"so-02":{"minAge":9},"so-03":{"minAge":9},"so-04":{"minAge":9},"so-05":{"minAge":9},"so-06":{"minAge":9},"so-07":{"minAge":9},"so-08":{"minAge":9},"so-09":{"minAge":13},"so-10":{"minAge":9},"so-11":{"minAge":9},"so-12":{"minAge":9},"so-13":{"minAge":9},"so-14":{"minAge":13},"so-15":{"minAge":9},"so-16":{"minAge":9},"so-17":{"minAge":9},"so-18":{"minAge":9},"gr-19":{"level":"Easy","reflect":"What helped you go ahead anyway?","minAge":9},"gr-20":{"level":"Easy","reflect":"Which item was easiest to skip, and which was hardest?","minAge":9},"gr-21":{"level":"Medium","reflect":"What pattern do you notice across your answers?","minAge":9},"gr-22":{"level":"Medium","reflect":"How did the worry feel after you chose an action?","minAge":9},"gr-23":{"level":"Easy","reflect":"Who would you share this quote with, and why?","minAge":9},"gr-24":{"level":"Medium","reflect":"What would change if you used this answer when you need it?","minAge":9},"gr-25":{"level":"Easy","reflect":"What would you like the next note to say?","minAge":9},"gr-26":{"level":"Easy","reflect":"Why did you choose this promise?","minAge":9},"gr-27":{"level":"Medium","reflect":"What small part of that day is already in your life?","minAge":9},"gr-28":{"level":"Easy","reflect":"Which of the three would you most like to learn, and why?","minAge":9},"gr-29":{"level":"Medium","reflect":"What is one small change that would bring them closer?","minAge":13},"gr-30":{"level":"Easy","reflect":"Which piece of advice is still useful for you today?","minAge":13},"he-19":{"level":"Easy","reflect":"How did the space feel when you went to bed?","minAge":9},"he-20":{"level":"Easy","reflect":"When during the day is it most useful to wash your hands like this?","minAge":9},"he-21":{"level":"Easy","reflect":"What surprised you about what was in your bag?","minAge":9},"he-22":{"level":"Easy","reflect":"Was one side easier than the other?","minAge":9},"he-23":{"level":"Easy","reflect":"Which item on your list works fastest for you?","minAge":9},"he-24":{"level":"Easy","reflect":"Did two minutes feel longer or shorter than you expected?","minAge":9},"he-25":{"level":"Easy","reflect":"How was falling asleep without your phone nearby?","minAge":13},"he-26":{"level":"Medium","reflect":"What did you talk about that you might not have otherwise?","minAge":9},"he-27":{"level":"Easy","reflect":"Which change made the biggest difference?","minAge":9},"he-28":{"level":"Easy","reflect":"What would help you get closer to the recommended amount?","minAge":9},"he-29":{"level":"Easy","reflect":"What made you laugh the most?","minAge":9},"he-30":{"level":"Medium","reflect":"What would you like to learn to make next?","minAge":9},"le-19":{"level":"Easy","reflect":"Which one was easiest to find?","minAge":9},"le-20":{"level":"Easy","reflect":"Which step surprised you most?","minAge":9},"le-21":{"level":"Easy","reflect":"Where could you use these signs?","minAge":9},"le-22":{"level":"Medium","reflect":"How is that place different today?","minAge":9},"le-23":{"level":"Medium","reflect":"Who could you explain this word to?","minAge":13},"le-24":{"level":"Easy","reflect":"How close were your estimates?","minAge":9},"le-25":{"level":"Easy","reflect":"Which item was hardest to sort?","minAge":9},"le-26":{"level":"Medium","reflect":"What part was hardest to write?","minAge":13},"le-27":{"level":"Easy","reflect":"What else would you like to identify next?","minAge":9},"le-28":{"level":"Easy","reflect":"What will you change, if anything?","minAge":13},"le-29":{"level":"Easy","reflect":"Did knowing the tricks change how you feel about the product?","minAge":9},"le-30":{"level":"Medium","reflect":"What surprised you about the numbers?","minAge":16},"pr-19":{"level":"Medium","reflect":"Which item would usually have sat waiting?","minAge":13},"pr-20":{"level":"Medium","reflect":"What made the better spot better?","minAge":9},"pr-21":{"level":"Medium","reflect":"Which block do you expect to be the hardest?","minAge":13},"pr-22":{"level":"Easy","reflect":"How many thoughts did you park, and are any worth acting on?","minAge":9},"pr-23":{"level":"Medium","reflect":"What will you include next time?","minAge":13},"pr-24":{"level":"Easy","reflect":"How did tomorrow’s list compare with what actually happened?","minAge":9},"pr-25":{"level":"Easy","reflect":"What will you do on the first step?","minAge":9},"pr-26":{"level":"Easy","reflect":"Did you get answers to both?","minAge":9},"pr-27":{"level":"Easy","reflect":"Why do you think this task stopped just before the end?","minAge":9},"pr-28":{"level":"Easy","reflect":"Which idea on your list excites you most?","minAge":9},"pr-29":{"level":"Medium","reflect":"What would you do differently next week?","minAge":13},"pr-30":{"level":"Medium","reflect":"Did anything surprise you about what you pay for?","minAge":18},"cr-19":{"level":"Medium","reflect":"What would happen in a fifth panel?","minAge":9},"cr-20":{"level":"Medium","reflect":"Could someone guess your story without the title?","minAge":9},"cr-21":{"level":"Easy","reflect":"What did the object complain or cheer about?","minAge":9},"cr-22":{"level":"Easy","reflect":"What would your holiday celebrate?","minAge":9},"cr-23":{"level":"Medium","reflect":"Would people buy your design?","minAge":9},"cr-24":{"level":"Medium","reflect":"Which character do you agree with?","minAge":9},"cr-25":{"level":"Medium","reflect":"What theme did you choose, and does it show?","minAge":9},"cr-26":{"level":"Easy","reflect":"How long did it take someone to crack it?","minAge":9},"cr-27":{"level":"Easy","reflect":"Which description gave it away?","minAge":9},"cr-28":{"level":"Medium","reflect":"What else could you make next time?","minAge":9},"cr-29":{"level":"Easy","reflect":"Who will you recommend it to?","minAge":9},"cr-30":{"level":"Easy","reflect":"What would the café look like inside?","minAge":9},"so-19":{"level":"Easy","reflect":"What surprised you about their story?","minAge":9},"so-20":{"level":"Easy","reflect":"How did they react?","minAge":9},"so-21":{"level":"Medium","reflect":"What did you learn about the people you played with?","minAge":9},"so-22":{"level":"Medium","reflect":"How did you feel after, or what is stopping you?","minAge":9},"so-23":{"level":"Easy","reflect":"What did you learn that you would not have heard otherwise?","minAge":9},"so-24":{"level":"Medium","reflect":"What was hardest to explain?","minAge":9},"so-25":{"level":"Easy","reflect":"Whose birthday comes next?","minAge":9},"so-26":{"level":"Easy","reflect":"What did you choose to tell them, and why?","minAge":9},"so-27":{"level":"Easy","reflect":"Which one are you most looking forward to?","minAge":9},"so-28":{"level":"Easy","reflect":"Which thing in common surprised you most?","minAge":9},"so-29":{"level":"Medium","reflect":"How did the conversation change?","minAge":13},"so-30":{"level":"Medium","reflect":"What would you most like to help with?","minAge":13}};
+  var SAFETY_REVIEW = 'Reviewed against the OneStep safety rules (December 2026). Adult sign-off pending.';
+  CHALLENGES.forEach(function (ch) {
+    var m = CHALLENGE_META[ch.id] || {};
+    ch.level = m.level || null; ch.reflect = m.reflect || null; ch.minAge = m.minAge || 9; ch.maxAge = m.maxAge || null; ch.safety = SAFETY_REVIEW;
+  });
+  /* Built-in guided sets in Discover. */
+  var GUIDED_SETS = [
+    { id: 'start', name: 'Start small (5 minutes or less)', ids: ['gr-01', 'gr-12', 'gr-25', 'he-01', 'he-20', 'he-24', 'le-14', 'pr-02', 'pr-24', 'cr-05', 'so-01', 'so-25'] },
+    { id: 'calm', name: 'Rest and calm', ids: ['he-04', 'he-05', 'he-11', 'he-18', 'he-19', 'he-23', 'he-25', 'he-29', 'gr-14', 'gr-22'] },
+    { id: 'kind', name: 'A week of kindness', ids: ['so-01', 'so-04', 'so-08', 'so-11', 'so-12', 'so-20', 'so-23', 'so-27'] },
+    { id: 'organised', name: 'Get organised', ids: ['pr-01', 'pr-04', 'pr-09', 'pr-15', 'pr-19', 'pr-23', 'pr-24', 'pr-27', 'pr-28', 'he-21'] },
+    { id: 'curious', name: 'Curious mind', ids: ['le-01', 'le-05', 'le-10', 'le-15', 'le-19', 'le-20', 'le-22', 'le-24', 'le-27', 'le-29'] },
+    { id: 'creative', name: 'Creative spark', ids: ['cr-01', 'cr-05', 'cr-08', 'cr-13', 'cr-19', 'cr-21', 'cr-22', 'cr-26', 'cr-27'] },
+    { id: 'money', name: 'Money basics', ids: ['le-13', 'le-25', 'le-30', 'pr-29', 'pr-30'] },
+    { id: 'future', name: 'Plan your future', ids: ['gr-05', 'gr-11', 'gr-27', 'gr-29', 'gr-30', 'pr-25', 'le-26', 'so-30'] }
+  ];
+  function isOriginalChallenge(id) { return /-(0\d|1[0-8])$/.test(id); }
+  function ageLabel(ch) { return ch.minAge > 9 ? 'Ages ' + ch.minAge + '+' : ''; }
   CHALLENGES.forEach(function (ch) { CHALLENGE_BY_ID[ch.id] = ch; });
   var CATEGORY_BY_ID = {};
   CATEGORIES.forEach(function (cat) { CATEGORY_BY_ID[cat.id] = cat; });
@@ -2136,6 +2305,73 @@ button.cal-day:hover { box-shadow: inset 0 0 0 2px var(--line-strong); }
     }
     return result.extras;
   }
+  /* ---------- 3.1 data: rest days and profile ---------- */
+  function defaultMore() { return { schema: 1, restDays: [], profile: { nickname: '' }, savedNew: [] }; }
+  function isDayKey(k) {
+    if (typeof k !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(k) || !Dates.parse(k)) return false;
+    try { return Dates.addDays(k, 0) === k; } catch (e) { return false; }
+  }
+  function validateMore(raw) {
+    var issues = [], mo = defaultMore();
+    if (!isObject(raw)) { if (raw !== undefined && raw !== null) issues.push('Rest-day and profile data was not in the expected format.'); return { more: mo, issues: issues }; }
+    var months = {}, today = Dates.today(), dropped = 0;
+    (Array.isArray(raw.restDays) ? raw.restDays : []).forEach(function (r) {
+      if (!isObject(r) || !isDayKey(r.date) || r.date >= today || months[r.date.slice(0, 7)]) { dropped++; return; }
+      months[r.date.slice(0, 7)] = true;
+      mo.restDays.push({ date: r.date, usedAt: validIso(r.usedAt) ? r.usedAt : null });
+    });
+    if (dropped) issues.push('Some rest-day entries were not valid and were removed.');
+    mo.restDays.sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+    if (mo.restDays.length > 400) mo.restDays = mo.restDays.slice(-400);
+    if (isObject(raw.profile)) mo.profile.nickname = cleanLine(raw.profile.nickname, NICKNAME_MAX);
+    var seenNew = {};
+    (Array.isArray(raw.savedNew) ? raw.savedNew : []).forEach(function (f) {
+      if (!isObject(f) || typeof f.challengeId !== 'string' || f.challengeId.length > 60 || seenNew[f.challengeId] || mo.savedNew.length >= 500) return;
+      seenNew[f.challengeId] = true;
+      mo.savedNew.push({ challengeId: f.challengeId, addedAt: validIso(f.addedAt) ? f.addedAt : null,
+        collections: (Array.isArray(f.collections) ? f.collections : []).filter(function (c) { return typeof c === 'string' && c.length < 100; }).slice(0, 50) });
+    });
+    return { more: mo, issues: issues };
+  }
+  var memoryMore = null;
+  function loadMore() {
+    if (!Storage.available) return memoryMore ? deepCopy(memoryMore) : defaultMore();
+    var raw = Storage.get(MORE_KEY);
+    if (raw === null) return defaultMore();
+    var parsed;
+    try { parsed = JSON.parse(raw); }
+    catch (e) {
+      Storage.set(MORE_BACKUP_KEY, raw.slice(0, 500000));
+      var fresh = defaultMore();
+      Storage.set(MORE_KEY, JSON.stringify(fresh));
+      addNotice('more-corrupt', 'Your rest days and nickname were damaged and couldn\u2019t be read. A copy was kept in this browser. Your steps, journal and goals are not affected.');
+      return fresh;
+    }
+    var result = validateMore(parsed);
+    if (result.issues.length) {
+      Storage.set(MORE_KEY, JSON.stringify(result.more));
+      addNotice('more-repaired', 'Some rest-day or profile data was damaged and has been repaired. ' + result.issues.join(' '));
+    }
+    return result.more;
+  }
+  function updateMore(change) {
+    var fresh = loadMore();
+    var draft = deepCopy(fresh);
+    if (change(draft) === false) { more = fresh; renderAll(); return false; }
+    if (Storage.available) {
+      if (!Storage.set(MORE_KEY, JSON.stringify(draft))) {
+        more = fresh; renderAll();
+        toast('Couldn\u2019t save. Your browser storage may be full or blocked.', 'error');
+        return false;
+      }
+    } else {
+      memoryMore = deepCopy(draft);
+    }
+    more = draft;
+    renderAll();
+    return true;
+  }
+
   /* Same safety as update(): re-read the latest saved data first, so two tabs never overwrite each other. */
   function updateExtras(change) {
     var fresh = loadExtras();
@@ -2152,8 +2388,33 @@ button.cal-day:hover { box-shadow: inset 0 0 0 2px var(--line-strong); }
       memoryExtras = deepCopy(draft);
     }
     extras = draft;
+    rememberNewFavorites(draft);
     renderAll();
     return true;
+  }
+  /* Versions before 3.2 drop bookmarks of challenges they don't know. A copy of those bookmarks is kept in the
+     3.1 data key (which older versions never change), and put back when 3.2 opens. */
+  function newFavoritesOf(ex) {
+    return ex.favorites.filter(function (f) { return !isOriginalChallenge(f.challengeId); })
+      .map(function (f) { return { challengeId: f.challengeId, addedAt: f.addedAt, collections: f.collections.slice() }; });
+  }
+  function rememberNewFavorites(ex) {
+    if (!Storage.available || !more) return;
+    var mo = loadMore(), list = newFavoritesOf(ex);
+    if (JSON.stringify(mo.savedNew) === JSON.stringify(list)) return;
+    mo.savedNew = list;
+    if (Storage.set(MORE_KEY, JSON.stringify(mo))) more = mo;
+  }
+  function restoreNewFavorites() {
+    var missing = (more.savedNew || []).filter(function (f) { return CHALLENGE_BY_ID[f.challengeId] && !favoriteOf(extras, f.challengeId); });
+    if (!missing.length) return;
+    updateExtras(function (ex) {
+      var cols = {}; ex.collections.forEach(function (c) { cols[c.id] = true; });
+      missing.forEach(function (f) {
+        if (favoriteOf(ex, f.challengeId)) return;
+        ex.favorites.push({ challengeId: f.challengeId, addedAt: f.addedAt || new Date().toISOString(), collections: f.collections.filter(function (c) { return cols[c]; }) });
+      });
+    });
   }
 
   /* Saved challenges */
@@ -2321,14 +2582,27 @@ button.cal-day:hover { box-shadow: inset 0 0 0 2px var(--line-strong); }
     });
     days.sort(function (a, b) { return a - b; });
 
-    // Current streak: ends today, or yesterday if today is not done yet.
-    var anchor = set[todayN] ? todayN : (set[todayN - 1] ? todayN - 1 : null);
-    var current = 0;
-    if (anchor !== null) { var d = anchor; while (set[d]) { current++; d--; } }
+    // Rest days (3.1) bridge one missed day. They keep a streak going but are not counted as steps.
+    var rest = {};
+    ((typeof more !== 'undefined' && more && more.restDays) || []).forEach(function (r) {
+      var rn = Dates.dayNumber(r.date);
+      if (!set[rn] && rn < todayN) rest[rn] = true;
+    });
+    var alive = function (n) { return !!(set[n] || rest[n]); };
 
-    // Longest streak across the whole history.
+    // Current streak: ends today, or yesterday if today is not done yet.
+    var anchor = set[todayN] ? todayN : (alive(todayN - 1) ? todayN - 1 : null);
+    var current = 0;
+    if (anchor !== null) { var d = anchor; while (alive(d)) { if (set[d]) current++; d--; } }
+
+    // Longest streak across the whole history (completed days only; rest days join runs).
     var longest = 0, run = 0, prev = null;
-    days.forEach(function (n) { run = (prev !== null && n === prev + 1) ? run + 1 : 1; if (run > longest) longest = run; prev = n; });
+    days.concat(Object.keys(rest).map(Number)).sort(function (a, b) { return a - b; }).forEach(function (n) {
+      if (prev === null || n !== prev + 1) run = 0;
+      if (set[n]) run++;
+      if (run > longest) longest = run;
+      prev = n;
+    });
 
     var last7 = 0;
     for (var i = 0; i < 7; i++) if (set[todayN - i]) last7++;
@@ -2350,8 +2624,117 @@ button.cal-day:hover { box-shadow: inset 0 0 0 2px var(--line-strong); }
       doneYesterday: !!set[todayN - 1],
       daysSinceLast: lastPast === null ? null : todayN - lastPast,
       lastDay: lastDay,
-      set: set
+      set: set,
+      rest: rest
     };
+  }
+
+  /* A rest day can cover yesterday only, when the day before it was completed,
+     and only once per calendar month (counted by the month of the missed day). */
+  function restOffer(stats, todayKey) {
+    var todayN = Dates.dayNumber(todayKey);
+    var missed = todayN - 1;
+    if (stats.set[missed] || stats.rest[missed] || !stats.set[missed - 1]) return null;
+    var missedKey = Dates.addDays(todayKey, -1);
+    if (restUsedInMonth(missedKey.slice(0, 7))) return null;
+    var before = 0, d = missed - 1;
+    while (stats.set[d] || stats.rest[d]) { if (stats.set[d]) before++; d--; }
+    return { date: missedKey, streakBefore: before };
+  }
+  function restUsedInMonth(monthKey) {
+    return (more && more.restDays || []).some(function (r) { return r.date.slice(0, 7) === monthKey; });
+  }
+  function useRestDay() {
+    var todayKey = Dates.today();
+    var offer = restOffer(computeStats(state, todayKey), todayKey);
+    if (!offer) { renderAll(); toast('A rest day isn\u2019t available right now.'); return; }
+    var ok = updateMore(function (mo) {
+      if (mo.restDays.some(function (r) { return r.date.slice(0, 7) === offer.date.slice(0, 7) || r.date === offer.date; })) return false;
+      mo.restDays.push({ date: offer.date, usedAt: new Date().toISOString() });
+      mo.restDays.sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+    });
+    if (ok) {
+      toast('Rest day used. Your streak is safe.', 'success');
+      var s = $('streak-msg'); if (s) { s.setAttribute('tabindex', '-1'); s.focus(); }
+    }
+  }
+  function monthName(monthKey) { return Dates.format(monthKey + '-01', { month: 'long' }); }
+
+  /* Private achievements, worked out from saved data every time (nothing extra is stored). */
+  var ACHIEVEMENTS = [
+    { id: 'first-step', title: 'First step', desc: 'Complete your first step.', test: function (a) { return a.total >= 1; } },
+    { id: 'steps-7', title: 'Seven steps', desc: 'Complete 7 steps.', test: function (a) { return a.total >= 7; } },
+    { id: 'steps-30', title: 'Thirty steps', desc: 'Complete 30 steps.', test: function (a) { return a.total >= 30; } },
+    { id: 'steps-100', title: 'One hundred steps', desc: 'Complete 100 steps.', test: function (a) { return a.total >= 100; } },
+    { id: 'streak-3', title: 'Three in a row', desc: 'Reach a 3-day streak.', test: function (a) { return a.longest >= 3; } },
+    { id: 'streak-7', title: 'A full week', desc: 'Reach a 7-day streak.', test: function (a) { return a.longest >= 7; } },
+    { id: 'streak-30', title: 'A month of steps', desc: 'Reach a 30-day streak.', test: function (a) { return a.longest >= 30; } },
+    { id: 'reflect-1', title: 'First reflection', desc: 'Write a reflection after a step.', test: function (a) { return a.notes >= 1; } },
+    { id: 'reflect-10', title: 'Ten reflections', desc: 'Write 10 reflections.', test: function (a) { return a.notes >= 10; } },
+    { id: 'explorer', title: 'Explorer', desc: 'Complete a step in all 6 categories.', test: function (a) { return a.cats >= 6; } },
+    { id: 'goal-set', title: 'Goal setter', desc: 'Create a personal goal.', test: function (a) { return a.goals >= 1; } },
+    { id: 'goal-done', title: 'Goal reached', desc: 'Mark a goal as completed.', test: function (a) { return a.goalsDone >= 1; } },
+    { id: 'saver', title: 'Collector', desc: 'Save a challenge for later.', test: function (a) { return a.saved >= 1; } },
+    { id: 'all-108', title: 'Every challenge', desc: 'Complete every challenge in the library.', test: function (a) { return a.unique >= CHALLENGES.length; } }
+  ];
+  function achievementFacts(stats) {
+    var unique = {}, cats = {};
+    state.completions.forEach(function (c) {
+      var ch = CHALLENGE_BY_ID[c.challengeId];
+      if (ch) { unique[ch.id] = true; cats[ch.cat] = true; }
+    });
+    return {
+      total: stats.total, longest: stats.longest, notes: state.notes.length,
+      unique: Object.keys(unique).length, cats: Object.keys(cats).length,
+      goals: extras.goals.length, goalsDone: extras.goals.filter(function (g) { return g.status === 'completed'; }).length,
+      saved: extras.favorites.length
+    };
+  }
+  function earnedAchievements(stats) {
+    var facts = achievementFacts(stats);
+    return ACHIEVEMENTS.filter(function (a) { return a.test(facts); }).map(function (a) { return a.id; });
+  }
+  function renderAchievements(stats) {
+    var earned = earnedAchievements(stats);
+    $('ach-sub').textContent = earned.length + ' of ' + ACHIEVEMENTS.length + ' earned. Achievements are private and only shown to you.';
+    var list = $('ach-list');
+    list.replaceChildren();
+    ACHIEVEMENTS.forEach(function (a) {
+      var has = earned.indexOf(a.id) !== -1;
+      list.appendChild(el('li', { className: has ? 'is-earned' : '' },
+        el('span', { className: 'ach-icon', 'aria-hidden': 'true' }, svgIcon(has ? 'i-check' : 'i-flag')),
+        el('span', null,
+          el('b', { text: a.title }),
+          el('span', { className: 'ach-desc', text: a.desc }),
+          el('span', { className: 'ach-state', text: has ? 'Earned' : 'Not yet' }))));
+    });
+  }
+
+  function greetingText() {
+    var h = new Date().getHours();
+    var part = h >= 5 && h < 12 ? 'Good morning' : (h >= 12 && h < 17 ? 'Good afternoon' : 'Good evening');
+    var name = more && more.profile && more.profile.nickname;
+    return part + (name ? ', ' + name : '') + '.';
+  }
+  function weekSummaryText(stats, todayKey) {
+    var from = Dates.addDays(todayKey, -6);
+    var notes = state.notes.filter(function (n) { return n.date >= from && n.date <= todayKey; }).length;
+    var logs = extras.goalLogs.filter(function (l) { return l.date >= from && l.date <= todayKey; }).length;
+    var parts = [stats.last7 + ' ' + plural(stats.last7, 'step', 'steps')];
+    if (notes) parts.push(notes + ' ' + plural(notes, 'reflection', 'reflections'));
+    if (logs) parts.push(logs + ' goal ' + plural(logs, 'log', 'logs'));
+    return 'Last 7 days: ' + parts.join(', ') + '.';
+  }
+  /* One suggestion per day from your chosen categories: a challenge you haven't done yet, if there is one. */
+  function suggestionFor(todayKey, todayChallengeId) {
+    var done = {};
+    state.completions.forEach(function (c) { done[c.challengeId] = true; });
+    var pool = challengePool(state).list.filter(function (ch) { return ch.id !== todayChallengeId; });
+    var fresh = pool.filter(function (ch) { return !done[ch.id]; });
+    var list = fresh.length ? fresh : pool;
+    if (!list.length) return null;
+    var seed = Dates.dayNumber(todayKey) * 7 + 3;
+    return { challenge: list[((seed % list.length) + list.length) % list.length], isNew: fresh.length > 0 };
   }
 
   /* ==========================================================================
@@ -2359,6 +2742,7 @@ button.cal-day:hover { box-shadow: inset 0 0 0 2px var(--line-strong); }
      ========================================================================== */
   var state = null;
   var extras = null;
+  var more = null;
   var currentDay = Dates.today();
   var currentView = 'today';
   var celebrate = false;
@@ -2406,6 +2790,7 @@ button.cal-day:hover { box-shadow: inset 0 0 0 2px var(--line-strong); }
   }
 
   function renderToday(todayKey, stats) {
+    $('greeting').textContent = greetingText();
     $('today-date').textContent = Dates.format(todayKey, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
     $('motivation-text').textContent = motivation(stats, todayKey);
     $('welcome-card').hidden = state.ui.welcomed || stats.total > 0;
@@ -2424,8 +2809,11 @@ button.cal-day:hover { box-shadow: inset 0 0 0 2px var(--line-strong); }
       while (catBadge.firstChild) badge.appendChild(catBadge.firstChild);
       $('challenge-title').textContent = ch.title;
       $('challenge-time').textContent = formatMinutes(ch);
+      $('challenge-level').textContent = ch.level || ''; $('challenge-level-wrap').hidden = !ch.level;
+      $('challenge-age').textContent = ageLabel(ch); $('challenge-age-wrap').hidden = !ageLabel(ch);
       $('challenge-desc').textContent = ch.desc;
       $('challenge-why').textContent = ch.why;
+      $('reflection-help').textContent = (ch.reflect ? 'Something to think about: ' + ch.reflect + ' ' : 'What did you notice or learn? ') + 'Your notes are saved only on this device and are never shared.';
     } else {
       // Only happens for completions saved by the earlier prototype version.
       badge.className = 'cat-badge cat-none';
@@ -2506,6 +2894,16 @@ button.cal-day:hover { box-shadow: inset 0 0 0 2px var(--line-strong); }
     else if (stats.current === 0) msg = 'Your next step starts a new streak. Everything you\u2019ve done is still saved.';
     else if (!stats.doneToday) msg = 'Complete today\u2019s step to keep it going. You have until midnight.';
     else msg = stats.current === 1 ? 'A great start. See you tomorrow.' : 'Lovely consistency. Today is counted.';
+    var offer = restOffer(stats, todayKey);
+    if (offer && offer.streakBefore > 0) {
+      msg = 'You missed yesterday. That\u2019s okay.';
+      $('rest-offer-text').textContent = 'Use your free rest day for ' + monthName(offer.date.slice(0, 7)) + ' to keep your ' + offer.streakBefore + '-day streak going. You get one each month.';
+    }
+    $('rest-offer').hidden = !(offer && offer.streakBefore > 0);
+    var thisMonth = todayKey.slice(0, 7);
+    $('rest-status').textContent = restUsedInMonth(thisMonth)
+      ? 'Your rest day for ' + monthName(thisMonth) + ' has been used. You get a new one next month.'
+      : (stats.total ? 'Free rest day for ' + monthName(thisMonth) + ': available.' : '');
     $('streak-msg').textContent = msg;
 
     // Last 7 days strip
@@ -2514,10 +2912,11 @@ button.cal-day:hover { box-shadow: inset 0 0 0 2px var(--line-strong); }
     for (var i = 6; i >= 0; i--) {
       var key = Dates.addDays(todayKey, -i);
       var isDone = !!stats.set[Dates.dayNumber(key)];
+      var isRest = !!stats.rest[Dates.dayNumber(key)];
       var isToday = i === 0;
-      var label = Dates.format(key, { weekday: 'long', month: 'long', day: 'numeric' }) + (isToday ? ' (today)' : '') + ': ' + (isDone ? 'completed' : 'not completed');
-      var dot = el('span', { className: 'week-dot', 'aria-hidden': 'true' }, isDone ? svgIcon('i-check') : String(Dates.parse(key).d));
-      strip.appendChild(el('li', { className: (isDone ? 'is-done ' : '') + (isToday ? 'is-today' : '') },
+      var label = Dates.format(key, { weekday: 'long', month: 'long', day: 'numeric' }) + (isToday ? ' (today)' : '') + ': ' + (isDone ? 'completed' : (isRest ? 'rest day' : 'not completed'));
+      var dot = el('span', { className: 'week-dot', 'aria-hidden': 'true' }, isDone ? svgIcon('i-check') : (isRest ? svgIcon('i-moon') : String(Dates.parse(key).d)));
+      strip.appendChild(el('li', { className: (isDone ? 'is-done ' : '') + (isRest ? 'is-rest ' : '') + (isToday ? 'is-today' : '') },
         dot,
         el('span', { 'aria-hidden': 'true', text: Dates.format(key, { weekday: 'narrow' }) }),
         el('span', { className: 'visually-hidden', text: label })
@@ -2534,13 +2933,14 @@ button.cal-day:hover { box-shadow: inset 0 0 0 2px var(--line-strong); }
 
     $('glance-longest').textContent = stats.longest;
     $('glance-total').textContent = stats.total;
+    $('glance-week').textContent = weekSummaryText(stats, todayKey);
   }
 
   /* ---------- Discover ---------- */
   var discoverQuery = '';
   function challengeMatches(ch, q) {
     if (!q) return true;
-    var hay = (ch.title + ' ' + ch.desc + ' ' + ch.why + ' ' + CATEGORY_BY_ID[ch.cat].label).toLowerCase();
+    var hay = (ch.title + ' ' + ch.desc + ' ' + ch.why + ' ' + (ch.reflect || '') + ' ' + CATEGORY_BY_ID[ch.cat].label).toLowerCase();
     return q.toLowerCase().split(/\s+/).every(function (w) { return !w || hay.indexOf(w) !== -1; });
   }
   function favButton(ch, small) {
@@ -2552,8 +2952,16 @@ button.cal-day:hover { box-shadow: inset 0 0 0 2px var(--line-strong); }
       onclick: function () { toggleFavorite(ch.id); }
     }, svgIcon('i-bookmark'));
   }
+  var guidedSet = 'all';
   function renderExplore(todayKey) {
     var filter = state.ui.exploreCategory;
+    var gsel = $('guided-filter');
+    if (!gsel.childElementCount) {
+      gsel.appendChild(el('option', { value: 'all', text: 'All challenges' }));
+      GUIDED_SETS.forEach(function (g) { gsel.appendChild(el('option', { value: g.id, text: g.name + ' (' + g.ids.length + ')' })); });
+    }
+    gsel.value = guidedSet;
+    var guide = GUIDED_SETS.filter(function (g) { return g.id === guidedSet; })[0] || null;
     var savedOnly = extras.ui.discoverSaved;
     var filters = $('explore-filters');
     if (!filters.childElementCount) {
@@ -2583,6 +2991,7 @@ button.cal-day:hover { box-shadow: inset 0 0 0 2px var(--line-strong); }
     state.completions.forEach(function (cmp) { if (cmp.challengeId) counts[cmp.challengeId] = (counts[cmp.challengeId] || 0) + 1; });
     var items = CHALLENGES.filter(function (ch) {
       if (filter !== 'all' && ch.cat !== filter) return false;
+      if (guide && guide.ids.indexOf(ch.id) === -1) return false;
       if (savedOnly) {
         var fav = favoriteOf(extras, ch.id);
         if (!fav) return false;
@@ -2590,7 +2999,7 @@ button.cal-day:hover { box-shadow: inset 0 0 0 2px var(--line-strong); }
       }
       return challengeMatches(ch, discoverQuery);
     });
-    var where = (filter === 'all' ? 'all categories' : CATEGORY_BY_ID[filter].label);
+    var where = (filter === 'all' ? 'all categories' : CATEGORY_BY_ID[filter].label) + (guide ? ', guided set \u201c' + guide.name + '\u201d' : '');
     $('explore-count').textContent = items.length + ' ' + plural(items.length, 'challenge', 'challenges') + (savedOnly ? ' saved' : '') + ' in ' + where +
       (discoverQuery ? ' matching \u201c' + discoverQuery + '\u201d' : '') + '.' + (doneToday ? ' Today\u2019s step is done, so you can choose a new one tomorrow.' : '');
     $('explore-empty').hidden = items.length > 0;
@@ -2604,12 +3013,12 @@ button.cal-day:hover { box-shadow: inset 0 0 0 2px var(--line-strong); }
       var button = null;
       if (isCurrent) button = el('span', { className: 'cat-badge cat-none', text: doneToday ? 'Completed today' : 'Today\u2019s step' });
       else if (!doneToday) button = el('button', {
-        type: 'button', className: 'btn btn-secondary btn-sm', 'aria-label': 'Make this today\u2019s step: ' + ch.title,
+        type: 'button', className: 'btn btn-secondary btn-sm', 'aria-label': 'Make today\u2019s step: ' + ch.title,
         onclick: function () { chooseForToday(ch.id); }
       }, 'Make today\u2019s step');
       var timesDone = counts[ch.id] || 0;
       fragment.appendChild(el('li', { className: 'card ex-item' + (isCurrent ? ' is-current' : ''), dataset: { challengeId: ch.id } },
-        el('div', { className: 'ex-top' }, categoryBadge(ch.cat), el('span', { className: 'ex-actions' }, el('span', { className: 'ex-time' }, svgIcon('i-clock'), formatMinutes(ch)), favButton(ch))),
+        el('div', { className: 'ex-top' }, categoryBadge(ch.cat), el('span', { className: 'ex-actions' }, el('span', { className: 'ex-time' }, svgIcon('i-clock'), formatMinutes(ch)), ageLabel(ch) ? el('span', { className: 'ex-time', text: ageLabel(ch) }) : null, favButton(ch))),
         el('h2', { text: ch.title }),
         el('p', { className: 'ex-desc', text: ch.desc }),
         el('div', { className: 'ex-foot' },
@@ -2643,6 +3052,10 @@ button.cal-day:hover { box-shadow: inset 0 0 0 2px var(--line-strong); }
     $('cd-done').textContent = dates.length ? 'Done ' + dates.length + ' ' + plural(dates.length, 'time', 'times') + ', last on ' + Dates.format(dates[dates.length - 1], { month: 'long', day: 'numeric', year: 'numeric' }) : 'Not tried yet';
     $('cd-desc').textContent = ch.desc;
     $('cd-why').textContent = ch.why;
+    $('cd-level').textContent = ch.level || ''; $('cd-level-wrap').hidden = !ch.level;
+    $('cd-age').textContent = ageLabel(ch); $('cd-age-wrap').hidden = !ageLabel(ch);
+    $('cd-reflect').hidden = !ch.reflect;
+    $('cd-reflect').replaceChildren(el('strong', { text: 'Reflect: ' }), ch.reflect || '');
     var fav = favoriteOf(extras, ch.id);
     var actions = $('cd-actions');
     actions.replaceChildren();
@@ -2681,7 +3094,16 @@ button.cal-day:hover { box-shadow: inset 0 0 0 2px var(--line-strong); }
 
   /* ---------- Home cards ---------- */
   function renderHomeExtras(todayKey) {
-    $('whatsnew-card').hidden = !(extras.ui.whatsNew !== '3.0' && (state.completions.length > 0 || state.ui.welcomed) && extras.ui.onboarded !== true);
+    // "New in 3.1" is shown once to people who already used OneStep; new visitors get onboarding instead.
+    $('whatsnew-card').hidden = !(extras.ui.whatsNew !== '3.1' && state.completions.length > 0);
+    var todayId = $('challenge-card').dataset.challengeId;
+    var sug = suggestionFor(todayKey, todayId);
+    $('suggest-card').hidden = !sug || state.completions.length === 0;
+    if (sug) {
+      $('suggest-title').textContent = sug.challenge.title;
+      $('suggest-sub').textContent = CATEGORY_BY_ID[sug.challenge.cat].label + (sug.isNew ? ' \u00b7 You haven\u2019t tried this one yet.' : '');
+      $('suggest-open').dataset.challengeId = sug.challenge.id;
+    }
     // Goals
     var active = extras.goals.filter(function (g) { return g.status === 'active'; });
     var gl = $('home-goals');
@@ -2787,6 +3209,7 @@ button.cal-day:hover { box-shadow: inset 0 0 0 2px var(--line-strong); }
     renderCalendar(todayKey, stats);
     renderDayPanel(todayKey);
     renderCatBars();
+    renderAchievements(stats);
     renderHistory();
   }
 
@@ -2837,10 +3260,12 @@ button.cal-day:hover { box-shadow: inset 0 0 0 2px var(--line-strong); }
       var key = y + '-' + Dates.pad(m) + '-' + Dates.pad(d);
       var n = Dates.dayNumber(key);
       var isDone = !!stats.set[n];
+      var isRest = !!stats.rest[n];
       if (isDone) count++;
-      var cls = 'cal-day' + (isDone ? ' is-done' : '') + (n === todayN ? ' is-today' : '') + (n > todayN ? ' is-future' : '');
+      var cls = 'cal-day' + (isDone ? ' is-done' : '') + (isRest ? ' is-rest' : '') + (n === todayN ? ' is-today' : '') + (n > todayN ? ' is-future' : '');
       var parts = [];
       if (isDone) parts.push('step completed');
+      if (isRest) parts.push('rest day');
       if (notesByDate[key]) parts.push('reflection saved');
       if (logsByDate[key]) parts.push('goal logged');
       var label = Dates.format(key, { weekday: 'long', month: 'long', day: 'numeric' }) + (n === todayN ? ', today' : '') + (parts.length ? ', ' + parts.join(', ') : '');
@@ -2861,6 +3286,7 @@ button.cal-day:hover { box-shadow: inset 0 0 0 2px var(--line-strong); }
     if (firstDates.length) earliest = Dates.parse(firstDates[0]);
     $('month-prev').disabled = (y < earliest.y) || (y === earliest.y && m <= earliest.m);
   }
+  function restUsedOn(key) { return (more && more.restDays || []).some(function (r) { return r.date === key; }); }
   function selectDay(key) {
     selectedDay = key;
     Array.prototype.forEach.call(document.querySelectorAll('#calendar-body .cal-day'), function (btn) { btn.setAttribute('aria-pressed', String(btn.dataset.date === key)); });
@@ -2880,6 +3306,8 @@ button.cal-day:hover { box-shadow: inset 0 0 0 2px var(--line-strong); }
       if (note) items.push(item('i-journal', ['Reflection saved. ', el('a', { href: '#journal', text: 'Open your journal' })]));
     } else if (isToday) {
       items.push(item('i-sun', ['Today\u2019s step is ready when you are. ', el('a', { href: '#today', text: 'Go to Home' })]));
+    } else if (!isFuture && restUsedOn(key)) {
+      items.push(item('i-moon', 'Rest day. Your streak was kept.'));
     } else if (!isFuture) {
       items.push(item('i-calendar', 'No step that day.', true));
     }
@@ -2979,7 +3407,20 @@ button.cal-day:hover { box-shadow: inset 0 0 0 2px var(--line-strong); }
     list.replaceChildren(fragment);
   }
 
+  function renderProfile() {
+    var input = $('profile-nickname');
+    if (document.activeElement !== input) input.value = (more && more.profile.nickname) || '';
+  }
+  function saveProfile(e) {
+    e.preventDefault();
+    var name = cleanLine($('profile-nickname').value, NICKNAME_MAX);
+    if (updateMore(function (mo) { mo.profile.nickname = name; })) {
+      $('profile-nickname').value = name;
+      $('profile-status').textContent = name ? 'Saved. Hi, ' + name + '!' : 'Nickname removed.';
+    }
+  }
   function renderSettings() {
+    renderProfile();
     var wrap = $('pref-categories');
     if (!wrap.childElementCount) {
       CATEGORIES.forEach(function (cat) {
@@ -3044,6 +3485,7 @@ button.cal-day:hover { box-shadow: inset 0 0 0 2px var(--line-strong); }
     if (!CHALLENGE_BY_ID[challengeId]) return;
     var already = false;
     $('complete-btn').disabled = true; // prevents double clicks
+    var earnedBefore = earnedAchievements(computeStats(state, todayKey));
     var saved = update(function (st) {
       if (completionOn(st, todayKey)) { already = true; return false; }
       st.completions.push({ id: uid('cmp'), date: todayKey, challengeId: challengeId, completedAt: new Date().toISOString() });
@@ -3056,7 +3498,9 @@ button.cal-day:hover { box-shadow: inset 0 0 0 2px var(--line-strong); }
     renderToday(todayKey, computeStats(state, todayKey));
     var stats = computeStats(state, todayKey);
     var milestone = MILESTONES.indexOf(stats.current) !== -1;
-    toast(milestone ? 'Milestone reached: ' + stats.current + ' days in a row!' : 'Nice work. That\u2019s one small step.', 'success');
+    var newOnes = ACHIEVEMENTS.filter(function (a) { return earnedAchievements(stats).indexOf(a.id) !== -1 && earnedBefore.indexOf(a.id) === -1; });
+    toast(milestone ? 'Milestone reached: ' + stats.current + ' days in a row!'
+      : (newOnes.length ? 'Achievement earned: ' + newOnes[0].title + '. Nice work.' : 'Nice work. That\u2019s one small step.'), 'success');
     // The button that was clicked is now hidden, so focus would be lost.
     // Move it to the success message, unless the user has already moved on.
     var doneTitle = $('done-title');
@@ -3403,7 +3847,7 @@ button.cal-day:hover { box-shadow: inset 0 0 0 2px var(--line-strong); }
     } else {
       update(function (st) { if (st.ui.welcomed) return false; st.ui.welcomed = true; });
     }
-    updateExtras(function (ex) { ex.ui.onboarded = true; ex.ui.whatsNew = '3.0'; });
+    updateExtras(function (ex) { ex.ui.onboarded = true; ex.ui.whatsNew = '3.1'; });
     if ($('onboarding').open) $('onboarding').close();
     if (currentView === 'today') $('challenge-title').setAttribute('tabindex', '-1');
     var t = $(currentView === 'today' ? 'challenge-title' : currentView + '-heading');
@@ -3461,7 +3905,7 @@ button.cal-day:hover { box-shadow: inset 0 0 0 2px var(--line-strong); }
   /* Backup format 3: "data" is the same record older versions use (so 2.x can still import the
      steps, streaks and journal from a 3.0 backup); "extras" holds goals, saved challenges and reminders. */
   function exportBackup() {
-    var data = JSON.stringify({ type: 'onestep-backup', format: 3, app: APP_VERSION, exportedAt: new Date().toISOString(), data: state, extras: extras }, null, 2);
+    var data = JSON.stringify({ type: 'onestep-backup', format: 3, app: APP_VERSION, exportedAt: new Date().toISOString(), data: state, extras: extras, more: more }, null, 2);
     downloadFile('backup', 'onestep-backup-' + Dates.today() + '.json', data, 'application/json');
     toast('Backup ready. If your browser asks, choose Download.', 'success');
   }
@@ -3479,6 +3923,7 @@ button.cal-day:hover { box-shadow: inset 0 0 0 2px var(--line-strong); }
       var result = validateState(payload);
       var hasExtras = isObject(parsed) && parsed.type === 'onestep-backup' && parsed.extras !== undefined;
       var exResult = hasExtras ? validateExtras(parsed.extras) : null;
+      var moResult = (isObject(parsed) && parsed.type === 'onestep-backup' && parsed.more !== undefined) ? validateMore(parsed.more) : null;
       var text = 'The backup contains ' + result.state.completions.length + ' completed ' + plural(result.state.completions.length, 'step', 'steps') + ' and ' + result.state.notes.length + ' ' + plural(result.state.notes.length, 'reflection', 'reflections');
       if (exResult) text += ', ' + exResult.extras.goals.length + ' ' + plural(exResult.extras.goals.length, 'goal', 'goals') + ' and ' + exResult.extras.favorites.length + ' saved ' + plural(exResult.extras.favorites.length, 'challenge', 'challenges') + '. Importing it replaces everything currently stored in this browser.';
       else text += '. Importing it replaces your steps, streaks, journal and settings in this browser. It\u2019s from an earlier version, so your goals and saved challenges here are kept.';
@@ -3497,6 +3942,11 @@ button.cal-day:hover { box-shadow: inset 0 0 0 2px var(--line-strong); }
           var next = exResult.extras;
           Object.keys(ex).forEach(function (k) { delete ex[k]; });
           Object.keys(next).forEach(function (k) { ex[k] = next[k]; });
+        });
+        if (moResult) updateMore(function (mo) {
+          var next = moResult.more;
+          Object.keys(mo).forEach(function (k) { delete mo[k]; });
+          Object.keys(next).forEach(function (k) { mo[k] = next[k]; });
         });
         calendarMonth = null; historyLimit = HISTORY_PAGE; selectedDay = null;
         toast('Backup imported.' + (result.issues.length || (exResult && exResult.issues.length) ? ' Some damaged entries were skipped.' : ''), 'success');
@@ -3519,6 +3969,7 @@ button.cal-day:hover { box-shadow: inset 0 0 0 2px var(--line-strong); }
       else memoryState = deepCopy(fresh);
       state = fresh;
       extras = defaultExtras();
+      more = defaultMore(); memoryMore = null;
       selectedDay = null;
       loadNotices = [];
       reflectionDirty = false; editingNoteId = null; editingDraft = '';
@@ -3595,6 +4046,9 @@ button.cal-day:hover { box-shadow: inset 0 0 0 2px var(--line-strong); }
     if (sub === 'streaks') {
       var ex = $('streak-explainer'); ex.open = true;
       ex.scrollIntoView({ block: 'start' }); ex.querySelector('summary').focus({ preventScroll: true });
+    } else if (sub === 'achievements') {
+      var ah = $('ach-heading'); ah.setAttribute('tabindex', '-1');
+      $('calendar-achievements').scrollIntoView({ block: 'start' }); ah.focus({ preventScroll: true });
     } else if (sub === 'saved') {
       setDiscoverSaved(true);
     } else if (sub === 'install') {
@@ -3653,6 +4107,7 @@ button.cal-day:hover { box-shadow: inset 0 0 0 2px var(--line-strong); }
     selectedDay = null;
     state = loadState();
     extras = loadExtras();
+    more = loadMore();
     renderAll();
     if (currentView === 'today') toast('A new day has started. Here\u2019s your next small step.');
     return true;
@@ -3680,9 +4135,10 @@ button.cal-day:hover { box-shadow: inset 0 0 0 2px var(--line-strong); }
 
   function onStorageEvent(e) {
     if (e.storageArea && e.storageArea !== window.localStorage) return;
-    if (e.key !== null && e.key !== STORAGE_KEY && e.key !== EXTRA_KEY) return;
+    if (e.key !== null && e.key !== STORAGE_KEY && e.key !== EXTRA_KEY && e.key !== MORE_KEY) return;
     state = loadState();
     extras = loadExtras();
+    more = loadMore();
     renderAll();
   }
 
@@ -3816,6 +4272,9 @@ button.cal-day:hover { box-shadow: inset 0 0 0 2px var(--line-strong); }
      ========================================================================== */
   function bindEvents() {
     $('complete-btn').addEventListener('click', guard(completeToday));
+    $('rest-use').addEventListener('click', guard(useRestDay));
+    $('suggest-open').addEventListener('click', guard(function () { var id = $('suggest-open').dataset.challengeId; if (CHALLENGE_BY_ID[id]) openChallenge(id); }));
+    $('profile-form').addEventListener('submit', guard(saveProfile));
     $('swap-btn').addEventListener('click', guard(swapChallenge));
     $('welcome-dismiss').addEventListener('click', guard(function () {
       update(function (st) { st.ui.welcomed = true; });
@@ -3903,6 +4362,7 @@ button.cal-day:hover { box-shadow: inset 0 0 0 2px var(--line-strong); }
     }
     /* OneStep 3.0 controls */
     var searchTimer = null;
+    $('guided-filter').addEventListener('change', guard(function (e) { guidedSet = e.target.value; renderExplore(Dates.today()); }));
     $('discover-search').addEventListener('input', function (e) {
       clearTimeout(searchTimer);
       var value = e.target.value;
@@ -3918,7 +4378,7 @@ button.cal-day:hover { box-shadow: inset 0 0 0 2px var(--line-strong); }
     }));
     $('challenge-fav').addEventListener('click', guard(function () { toggleFavorite($('challenge-card').dataset.challengeId); }));
     $('whatsnew-dismiss').addEventListener('click', guard(function () {
-      updateExtras(function (ex) { ex.ui.whatsNew = '3.0'; });
+      updateExtras(function (ex) { ex.ui.whatsNew = '3.1'; });
       $('challenge-title').setAttribute('tabindex', '-1');
       $('challenge-title').focus();
     }));
@@ -3986,9 +4446,11 @@ button.cal-day:hover { box-shadow: inset 0 0 0 2px var(--line-strong); }
   function start() {
     state = loadState();
     extras = loadExtras();
+    more = loadMore();
     currentDay = Dates.today();
     bindEvents();
     renderAll();
+    restoreNewFavorites();
     $('app-loading').hidden = true;
     var h = parseHash();
     showView(h.view, false);

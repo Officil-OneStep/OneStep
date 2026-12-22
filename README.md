@@ -2,7 +2,7 @@
 
 **One small step. A better you.**
 
-OneStep gives you one small, achievable personal-growth step each day: 108 challenges across personal growth, health and wellness, learning, productivity, creativity and social connections.
+OneStep gives you one small, achievable personal-growth step each day: 180 challenges across personal growth, health and wellness, learning, productivity, creativity and social connections.
 
 Open it at https://officil-onestep.github.io/OneStep/
 

@@ -7,7 +7,7 @@
    - A new version waits until the person chooses "Update" in the app. */
 'use strict';
 
-var VERSION = '3.0.0';
+var VERSION = '3.2.0';
 var CACHE_PREFIX = 'onestep-app-';
 var CACHE = CACHE_PREFIX + VERSION;
 var APP_FILES = [
